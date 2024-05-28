@@ -1,0 +1,80 @@
+name: dasboard_varny
+description: A new Flutter project.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.5 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.0.18
+  flutter_svg: ^2.0.5
+  flutter_bloc: ^8.1.2
+  go_router: ^13.0.1
+  group_button: ^5.3.4
+  flutter_launcher_icons: ^0.13.1
+  http: ^0.13.1
+  cached_network_image: ^3.3.1
+  loading_indicator: ^3.1.1
+  url_launcher: ^6.1.11
+  fluttertoast: ^8.2.2
+  iconly: ^1.0.1
+  image_picker: ^1.0.2
+  intl: ^0.19.0
+  simple_barcode_scanner:
+  flutter_phone_direct_caller: ^2.1.1
+  share:
+  dropdown_search: ^0.6.3
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/image/mainLogo.png"
+
+  flutter_lints: ^2.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/image/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/font/Poppins-ExtraBold.ttf
+        - asset: assets/font/Poppins-Black.ttf
+        - asset: assets/font/Poppins-BlackItalic.ttf
+        - asset: assets/font/Poppins-ExtraBoldItalic.ttf
+        - asset: assets/font/Poppins-Bold.ttf
+        - asset: assets/font/Poppins-BoldItalic.ttf
+        - asset: assets/font/Poppins-ExtraLight.ttf
+        - asset: assets/font/Poppins-Light.ttf
+        - asset: assets/font/Poppins-ExtraLightItalic.ttf
+        - asset: assets/font/Poppins-Italic.ttf
+        - asset: assets/font/Poppins-LightItalic.ttf
+        - asset: assets/font/Poppins-Medium.ttf
+        - asset: assets/font/Poppins-MediumItalic.ttf
+        - asset: assets/font/Poppins-Regular.ttf
+        - asset: assets/font/Poppins-SemiBold.ttf
+        - asset: assets/font/Poppins-SemiBoldItalic.ttf
+        - asset: assets/font/Poppins-Thin.ttf
+        - asset: assets/font/Poppins-ThinItalic.ttf
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/font/IBMPlexSansArabic-Bold.ttf
+        - asset: assets/font/IBMPlexSansArabic-ExtraLight.ttf
+        - asset: assets/font/IBMPlexSansArabic-Light.ttf
+        - asset: assets/font/IBMPlexSansArabic-Medium.ttf
+        - asset: assets/font/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/font/IBMPlexSansArabic-SemiBold.ttf
+        - asset: assets/font/IBMPlexSansArabic-Thin.ttf
+
