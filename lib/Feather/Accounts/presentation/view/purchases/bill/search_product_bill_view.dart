@@ -5,6 +5,7 @@ import 'package:dasboard_varny/Core/unit/size_data.dart';
 import 'package:dasboard_varny/Core/unit/styles.dart';
 import 'package:dasboard_varny/Core/unit/unit.dart';
 import 'package:dasboard_varny/Core/widget/total_custom.dart';
+import 'package:dasboard_varny/Feather/Accounts/data/model/order_model.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_cubit.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_state.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/card_product_bill_custom.dart';
@@ -15,7 +16,8 @@ import 'package:iconly/iconly.dart';
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 
 class SearchProductBillView extends StatefulWidget {
-  const SearchProductBillView({Key? key}) : super(key: key);
+  final bool isOrder;
+  const SearchProductBillView({Key? key, required this.isOrder}) : super(key: key);
 
   @override
   State<SearchProductBillView> createState() => _SearchProductBillViewState();
@@ -165,16 +167,29 @@ class _SearchProductBillViewState extends State<SearchProductBillView> {
                         children: [
                           InkWell(
                             onTap: (){
-                              buildAddProductBillSheet(
-                                context: context,
-                                image: cubit.productBillList[index].productImg??'',
-                                nameAr: cubit.productBillList[index].nameAr??'',
-                                nameEn: cubit.productBillList[index].nameEn??'',
-                                isAdd: !(cubit.productBill.any((element) => element.id == cubit.productBillList[index].id)),
-                                id: cubit.productBillList[index].id??0,
-                                inQty: (cubit.productBill.any((element) => element.id == cubit.productBillList[index].id))?cubit.productBill[index].inQty:0,
-                                unitCost: (cubit.productBill.any((element) => element.id == cubit.productBillList[index].id))?cubit.productBill[index].unitCost:0,
-                              );
+
+                              if(widget.isOrder){
+                                cubit.selectOnlyProductsOrder(ProductOrderModel(
+                                  quantity: 1,
+                                  orderId: 0,
+                                  productId: cubit.productBillList[index].id??0,
+                                  productName: cubit.productBillList[index].nameEn??'',
+                                  totalPrice: cubit.productBillList[index].unitCost??'',
+                                  unitCostPro: cubit.productBillList[index].unitCost??'',
+                                ));
+                                Navigator.of(context).pop();
+                              }else{
+                                buildAddProductBillSheet(
+                                  context: context,
+                                  image: cubit.productBillList[index].productImg??'',
+                                  nameAr: cubit.productBillList[index].nameAr??'',
+                                  nameEn: cubit.productBillList[index].nameEn??'',
+                                  isAdd: !(cubit.productBill.any((element) => element.id == cubit.productBillList[index].id)),
+                                  id: cubit.productBillList[index].id??0,
+                                  inQty: (cubit.productBill.any((element) => element.id == cubit.productBillList[index].id))?cubit.productBill[index].inQty:0,
+                                  unitCost: (cubit.productBill.any((element) => element.id == cubit.productBillList[index].id))?cubit.productBill[index].unitCost??0.0:0.0,
+                                );
+                              }
                             },
                             child: CardProductBillCustom(
                               image: cubit.productBillList[index].productImg??'',

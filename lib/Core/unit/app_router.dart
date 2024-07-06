@@ -1,5 +1,6 @@
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/order/edit_order_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/order/order_view.dart';
+import 'package:dasboard_varny/Feather/Accounts/presentation/view/pdf_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/purchases/bill/add_bill_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/purchases/bill/bill_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/purchases/bill/search_product_bill_view.dart';
@@ -9,6 +10,7 @@ import 'package:dasboard_varny/Feather/Accounts/presentation/view/purchases/vend
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/cash_report_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/customer_report_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/inventory_report_view.dart';
+import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/purchases_report_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/reports_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/sales_report_view.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/reports/stock_report_view.dart';
@@ -33,7 +35,6 @@ import 'package:dasboard_varny/Feather/basic/presentation/view/categoty/sub_cate
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/add_product_view.dart';
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/add_trending_now_view.dart';
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/best_offer_view.dart';
-import 'package:dasboard_varny/Feather/basic/presentation/view/product/details_product_view.dart';
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/get_product_by_category_view.dart';
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/get_product_by_sub_category_view.dart';
 import 'package:dasboard_varny/Feather/basic/presentation/view/product/main_product_view.dart';
@@ -61,7 +62,6 @@ abstract class AppRouter {
   static const kMainProductView='/MainProductView';
   static const kProductView='/ProductView';
   static const kAddProductView='/AddProductView';
-  static const kDetailsProductView='/DetailsProductView';
   static const kTrendingNowProductView='/TrendingNowProductView';
   static const kBestOfferProductView='/BestOfferProductView';
   static const kSearchProductView='/SearchProductView';
@@ -86,12 +86,14 @@ abstract class AppRouter {
   static const kCustomerReportView='/CustomerReportView';
   static const kSalesReportView='/SalesReportView';
   static const kCashReportView='/CashReportView';
+  static const kPurchasesReportView='/PurchasesReportView';
   static const kBillView='/BillView';
   static const kAddBillView='/AddBillView';
   static const kSearchProductBillView='/SearchProductBillView';
 
   static const kOrderView='/OrderView';
   static const kEditOrderView='/EditOrderView';
+  static const kPdfView='/PdfView';
 
 
 
@@ -166,11 +168,6 @@ abstract class AppRouter {
               pageName: ex['PageName'],
             );
           }),
-      GoRoute(
-          path: kDetailsProductView,
-          builder: (context, state)=> DetailsProductView(
-            productModel: state.extra as ProductModel,
-          )),
       GoRoute(
           path: kTrendingNowProductView,
           builder: (context, state)=>  const TrendingNowProductView()),
@@ -261,6 +258,9 @@ abstract class AppRouter {
           path: kCashReportView,
           builder: (context, state)=> const CashReportView()),
       GoRoute(
+          path: kPurchasesReportView,
+          builder: (context, state)=> const PurchasesReportView()),
+      GoRoute(
           path: kBillView,
           builder: (context, state)=> const BillView()),
       GoRoute(
@@ -274,7 +274,7 @@ abstract class AppRouter {
           }),
       GoRoute(
           path: kSearchProductBillView,
-          builder: (context, state)=> const SearchProductBillView()),
+          builder: (context, state)=> SearchProductBillView(isOrder:state.extra as bool,)),
       GoRoute(
           path: kOrderView,
           builder: (context, state)=> const OrderView()),
@@ -286,6 +286,9 @@ abstract class AppRouter {
               orderModel: ex['OrderModel'],
             );
           }),
+      GoRoute(
+          path: kPdfView,
+          builder: (context, state)=> const PdfView()),
 
     ],
   );

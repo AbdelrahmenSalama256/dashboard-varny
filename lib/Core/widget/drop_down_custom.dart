@@ -15,6 +15,8 @@ class DropdownCustom extends StatelessWidget {
         items: items,
         value: value,
         onChanged: onChanged,
+      isDense: true,
+      isExpanded: true,
       decoration: InputDecoration(
         filled: true,
         fillColor: color,

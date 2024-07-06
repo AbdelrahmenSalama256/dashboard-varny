@@ -27,11 +27,13 @@ class AddSubCategoryView extends StatefulWidget {
 class _AddSubCategoryViewState extends State<AddSubCategoryView> {
   final TextEditingController titleArController=TextEditingController();
   final TextEditingController titleEnController=TextEditingController();
+  final TextEditingController sortOrderController=TextEditingController();
 
   GlobalKey<FormState> kForm=GlobalKey<FormState>();
 
   FocusNode titleArFocus=FocusNode();
   FocusNode titleEnFocus=FocusNode();
+  FocusNode sortOrderFocus=FocusNode();
 
   String ? idParent;
 
@@ -42,6 +44,7 @@ class _AddSubCategoryViewState extends State<AddSubCategoryView> {
     if(widget.isEdit){
       titleArController.text = widget.categoryModel.categoryNameAr??'';
       titleEnController.text = widget.categoryModel.categoryNameEn??'';
+      sortOrderController.text = (widget.categoryModel.sortNumberSub??-1).toString();
       idParent = widget.categoryModel.parentId.toString();
     }
     super.initState();
@@ -149,10 +152,27 @@ class _AddSubCategoryViewState extends State<AddSubCategoryView> {
                   InputTextCustom(
                     controller: titleEnController,
                     focusNode: titleEnFocus,
+                    onEditingComplete: ()=>FocusScope.of(context).requestFocus(sortOrderFocus),
                     inputType: TextInputType.text,
                     labelText: 'English Title',
                   ),
                   SizedBox(height: SizeData.s15,),
+
+                  Text('Sort Number',style: Styles.textStyle16.copyWith(
+                    fontSize: Unit(context).getWidthSize*0.032,
+                    color: ColorData.blackColor,
+                    //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                  ),),
+                  SizedBox(height: SizeData.s10,),
+                  InputTextCustom(
+                    controller: sortOrderController,
+                    focusNode: sortOrderFocus,
+                    inputType: TextInputType.number,
+                    labelText: 'Sort Number',
+                  ),
+
+
+                  SizedBox(height: SizeData.s20,),
 
                   Text('Main Category',style: Styles.textStyle16.copyWith(
                     fontSize: Unit(context).getWidthSize*0.032,
@@ -193,11 +213,13 @@ class _AddSubCategoryViewState extends State<AddSubCategoryView> {
                                   parentId: int.parse(idParent!),
                                   idSubCategory: widget.categoryModel.id.toString(),
                                   titleAr: titleArController.text,
+                                  sortOrder: sortOrderController.text,
                                   titleEn: titleEnController.text);
                             }else{
                                 cubit.addSubCategory(
                                     parentId: int.parse(idParent!),
                                     titleAr: titleArController.text,
+                                    sortOrder: sortOrderController.text,
                                     titleEn: titleEnController.text);
                             }
 

@@ -30,11 +30,13 @@ class AddCategoryView extends StatefulWidget {
 class _AddCategoryViewState extends State<AddCategoryView> {
   final TextEditingController titleArController=TextEditingController();
   final TextEditingController titleEnController=TextEditingController();
+  final TextEditingController sortOrderController=TextEditingController();
 
   GlobalKey<FormState> kForm=GlobalKey<FormState>();
 
   FocusNode titleArFocus=FocusNode();
   FocusNode titleEnFocus=FocusNode();
+  FocusNode sortOrderFocus=FocusNode();
 
   @override
   void initState() {
@@ -42,6 +44,7 @@ class _AddCategoryViewState extends State<AddCategoryView> {
     if(widget.isEdit){
       titleArController.text = widget.categoryModel.categoryNameAr??'';
       titleEnController.text = widget.categoryModel.categoryNameEn??'';
+      sortOrderController.text = (widget.categoryModel.sortOrder??-1).toString();
     }
     super.initState();
   }
@@ -146,8 +149,23 @@ class _AddCategoryViewState extends State<AddCategoryView> {
                   InputTextCustom(
                     controller: titleEnController,
                     focusNode: titleEnFocus,
+                    onEditingComplete: ()=>FocusScope.of(context).requestFocus(sortOrderFocus),
                     inputType: TextInputType.text,
                     labelText: 'English Title',
+                  ),
+                  SizedBox(height: SizeData.s15,),
+
+                  Text('Sort Number',style: Styles.textStyle16.copyWith(
+                    fontSize: Unit(context).getWidthSize*0.032,
+                    color: ColorData.blackColor,
+                    //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                  ),),
+                  SizedBox(height: SizeData.s10,),
+                  InputTextCustom(
+                    controller: sortOrderController,
+                    focusNode: sortOrderFocus,
+                    inputType: TextInputType.number,
+                    labelText: 'Sort Number',
                   ),
                   SizedBox(height: SizeData.s15,),
 
@@ -163,11 +181,16 @@ class _AddCategoryViewState extends State<AddCategoryView> {
                               cubit.editCategory(
                                   idCategory: widget.categoryModel.id.toString(),
                                   titleAr: titleArController.text,
-                                  titleEn: titleEnController.text);
+                                  titleEn: titleEnController.text,
+                                  sortOrder: sortOrderController.text,
+                              );
                             }else{
                              if(cubit.categoryImage !=null){
-                               cubit.addCategory(titleAr: titleArController.text,
-                                   titleEn: titleEnController.text);
+                               cubit.addCategory(
+                                   titleAr: titleArController.text,
+                                   titleEn: titleEnController.text,
+                                   sortOrder: sortOrderController.text,
+                               );
                              }else{
                                showErrorToast(context: context,msg: 'Please Select Image');
                              }

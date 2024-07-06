@@ -8,6 +8,7 @@ import 'package:dasboard_varny/Core/unit/font_weiget_data.dart';
 import 'package:dasboard_varny/Core/unit/size_data.dart';
 import 'package:dasboard_varny/Core/unit/styles.dart';
 import 'package:dasboard_varny/Core/unit/unit.dart';
+import 'package:dasboard_varny/Core/widget/input_search_custom.dart';
 import 'package:dasboard_varny/Core/widget/main_button_custom.dart';
 import 'package:dasboard_varny/Core/widget/total_custom.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/vendor_model.dart';
@@ -60,198 +61,162 @@ class _VendorViewState extends State<VendorView> {
                   SizedBox(width: SizeData.s20,)
                 ],
               ),
-              body:  Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(horizontal: SizeData.s15 ,vertical: SizeData.s10),
-                    color: ColorData.primaryColor,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(child: TextFormField(
-                              onEditingComplete: (){
-                                if(searchController.text.isNotEmpty && searchController.text !=oldTextSearch){
-                                  oldTextSearch=searchController.text;
-                                  cubit.getSearchVendors(text: searchController.text);
-                                }
-                              },
-                              onTap: (){
-                                if(searchController.selection == TextSelection.fromPosition(TextPosition(offset: searchController.text.length -1))){
-                                  searchController.selection = TextSelection.fromPosition(TextPosition(offset: searchController.text.length));
-                                }
-                              },
-                              textInputAction:TextInputAction.next,
-                              keyboardType:TextInputType.text ,
-                              controller: searchController,
-                              textAlign: TextAlign.start,
-                              focusNode: focusNode,
-                              style:  TextStyle(
-                                color: const Color(0XFF090A0A),
-                                fontWeight: FontWeight.w400,
-                                fontSize: Unit(context).getWidthSize*0.035,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: 'Search Vendors',
-                                hintStyle: Styles.textStyle16.copyWith(
-                                  fontSize: Unit(context).getWidthSize*0.035,
-                                  color: ColorData.blackColor,
-                                  // fontFamily: context.locale == const Locale('ar')? Styles.fontFamily2:Styles.fontFamily
-                                ),
-                                filled: true,
-                                fillColor: ColorData.whiteColor,
-                                suffixIcon:
-                                IconButton(onPressed: (){
+              body:  GestureDetector(
+                onTap: (){
+                  FocusScope.of(context).requestFocus(FocusNode());
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(horizontal: SizeData.s15 ,vertical: SizeData.s10),
+                      color: ColorData.primaryColor,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(child: InputSearchCustom(
+                                onChanged: (val){
                                   if(searchController.text.isNotEmpty && searchController.text !=oldTextSearch){
                                     oldTextSearch=searchController.text;
                                     cubit.getSearchVendors(text: searchController.text);
                                   }
-                                }, icon:  Icon(Icons.search,color: ColorData.primaryColor,)),
-                                contentPadding:const  EdgeInsets.all(5),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5),
-                                  borderSide:BorderSide(color:ColorData.whiteColor),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5),
-                                  borderSide:BorderSide(color:ColorData.whiteColor),
-                                ),
-                                errorBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5),
-                                  borderSide:const BorderSide(color:Colors.red),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(5),
-                                  borderSide: BorderSide(color:ColorData.whiteColor),
-                                ),
-                              ),
-                            )),
-                            const SizedBox(width: 10,),
-                            InkWell(
-                                onTap: (){
-                                  focusNode.unfocus();
-                                  searchController.clear();
-                                  cubit.getVendors();
                                 },
-                                child: Icon(Icons.refresh,color: ColorData.whiteColor,size: Unit(context).getWidthSize*0.08,))
+                                fct: (){
+                                  if(searchController.text.isNotEmpty && searchController.text !=oldTextSearch){
+                                    oldTextSearch=searchController.text;
+                                    cubit.getSearchVendors(text: searchController.text);
+                                  }
+                                },
+                                searchController: searchController,
+                                focusNode: focusNode,
+                              )),
+                              const SizedBox(width: 10,),
+                              InkWell(
+                                  onTap: (){
+                                    focusNode.unfocus();
+                                    searchController.clear();
+                                    cubit.getVendors();
+                                  },
+                                  child: Icon(Icons.refresh,color: ColorData.whiteColor,size: Unit(context).getWidthSize*0.08,))
 
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(height: SizeData.s10,),
-                  TotalCustom(total: cubit.vendorList.length),
-                  SizedBox(height: SizeData.s10,),
-                  (state is LeadingGetVendorState|| state is LeadingDeleteVendorState )?
-                  const LoadingAppCustom():
-                  Expanded(
-                    child: ListView.builder(
-                        padding: EdgeInsets.zero,
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: cubit.vendorList.length,
-                        itemBuilder: (context,index){
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: InkWell(
-                              onTap: (){
-                                GoRouter.of(context).push(AppRouter.kAddVendorView,
-                                    extra: {
-                                      'VendorModel':cubit.vendorList[index],
-                                      'IsEdit':true,
-                                    });
-                              },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Column(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text('Name : ${cubit.vendorList[index].name??''}',style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
-                                                fontWeight: FontWeightStyles.semiBold
-                                              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-                                            )),
-                                            SizedBox(height: SizeData.s10,),
-                                            Text('Contact Person : ${cubit.vendorList[index].contactPerson??''}',style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
-                                                fontWeight: FontWeightStyles.semiBold
-                                              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-                                            )),
-                                            SizedBox(height: SizeData.s10,),
-                                            Text('Phone : ${cubit.vendorList[index].phoneNumber??''}',style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
-                                                fontWeight: FontWeightStyles.semiBold
-                                              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-                                            )),
-                                          ],
-                                        ),
-                                        SizedBox(height: SizeData.s10,),
+                    SizedBox(height: SizeData.s10,),
+                    TotalCustom(total: cubit.vendorList.length),
+                    SizedBox(height: SizeData.s10,),
+                    (state is LeadingGetVendorState|| state is LeadingDeleteVendorState )?
+                    const LoadingAppCustom():
+                    Expanded(
+                      child: ListView.builder(
+                          padding: EdgeInsets.zero,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: cubit.vendorList.length,
+                          itemBuilder: (context,index){
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8.0),
+                              child: InkWell(
+                                onTap: (){
+                                  GoRouter.of(context).push(AppRouter.kAddVendorView,
+                                      extra: {
+                                        'VendorModel':cubit.vendorList[index],
+                                        'IsEdit':true,
+                                      });
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Column(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text('Name : ${cubit.vendorList[index].name??''}',style: Styles.textStyle16.copyWith(
+                                                  color: ColorData.blackColor.withOpacity(0.7),
+                                                  fontSize: Unit(context).getWidthSize*0.045,
+                                                  fontWeight: FontWeightStyles.semiBold
+                                                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                              )),
+                                              SizedBox(height: SizeData.s10,),
+                                              Text('Contact Person : ${cubit.vendorList[index].contactPerson??''}',style: Styles.textStyle16.copyWith(
+                                                  color: ColorData.blackColor.withOpacity(0.7),
+                                                  fontSize: Unit(context).getWidthSize*0.045,
+                                                  fontWeight: FontWeightStyles.semiBold
+                                                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                              )),
+                                              SizedBox(height: SizeData.s10,),
+                                              Text('Phone : ${cubit.vendorList[index].phoneNumber??''}',style: Styles.textStyle16.copyWith(
+                                                  color: ColorData.blackColor.withOpacity(0.7),
+                                                  fontSize: Unit(context).getWidthSize*0.045,
+                                                  fontWeight: FontWeightStyles.semiBold
+                                                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                              )),
+                                            ],
+                                          ),
+                                          SizedBox(height: SizeData.s10,),
 
-                                        Row(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          children: [
-                                            Expanded(
-                                              child: MainButtonCustom(text: 'Delete',fct: ()async{
-                                                showDialog(context: context,
-                                                    barrierDismissible: false,
-                                                    builder: (context){
-                                                      return Dialogs.showDefaultDialog(
-                                                          title: 'Delete This Vendor',
-                                                          context: context,
-                                                          subTitle: 'You Sure Delete This Vendor',
-                                                          fun: (){
-                                                            cubit.deleteVendor(id: cubit.vendorList[index].id.toString());
-                                                            Navigator.pop(context);
-                                                          });
-                                                    });
-                                              },),
-                                            ),
-                                            SizedBox(width: SizeData.s15,),
-                                            Expanded(
-                                              child: MainButtonCustom(text: 'Call',
-                                                fct: ()async{
-                                                  var number = cubit.vendorList[index].phoneNumber??''; //set the number here
-                                                  bool? res = await FlutterPhoneDirectCaller.callNumber(number);
+                                          Row(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Expanded(
+                                                child: MainButtonCustom(text: 'Delete',fct: ()async{
+                                                  showDialog(context: context,
+                                                      barrierDismissible: false,
+                                                      builder: (context){
+                                                        return Dialogs.showDefaultDialog(
+                                                            title: 'Delete This Vendor',
+                                                            context: context,
+                                                            subTitle: 'You Sure Delete This Vendor',
+                                                            fun: (){
+                                                              cubit.deleteVendor(id: cubit.vendorList[index].id.toString());
+                                                              Navigator.pop(context);
+                                                            });
+                                                      });
                                                 },),
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 10,),
-                                      ],
+                                              ),
+                                              SizedBox(width: SizeData.s15,),
+                                              Expanded(
+                                                child: MainButtonCustom(text: 'Call',
+                                                  fct: ()async{
+                                                    var number = cubit.vendorList[index].phoneNumber??''; //set the number here
+                                                    bool? res = await FlutterPhoneDirectCaller.callNumber(number);
+                                                  },),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 10,),
+                                        ],
+                                      ),
                                     ),
-                                  ),
 
-                                  Divider(color: ColorData.blackColor,indent: 2),
-                                ],
+                                    Divider(color: ColorData.blackColor,indent: 2),
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        }),
-                  ),
-                ],
+                            );
+                          }),
+                    ),
+                  ],
+                ),
               )
           );
         },

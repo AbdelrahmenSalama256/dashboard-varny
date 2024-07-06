@@ -51,8 +51,7 @@ class UserCubit extends Cubit<UserState> {
 
   void logout(){
     emit(LoadingLogoutState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.logout(token: token).
+    UserRepository.logout().
     then((value){
       if(value['success']??false){
         SharedPreferencesServices.removeDate(key: ConstantData.kLogin);
@@ -98,8 +97,7 @@ class UserCubit extends Cubit<UserState> {
       'content_ar':contactAr,
       'content':contactEn,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.addTermConditions(body:body,token: token).
+    UserRepository.addTermConditions(body:body).
     then((value){
       if(value['success']??false){
         emit(SuccessAddPolicyState());
@@ -123,8 +121,7 @@ class UserCubit extends Cubit<UserState> {
       'content_ar':contactAr,
       'content':contactEn,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.editTermConditions(body:body,token: token,id: id).
+    UserRepository.editTermConditions(body:body,id: id).
     then((value){
       if(value['success']??false){
         emit(SuccessEditPolicyState());
@@ -142,8 +139,7 @@ class UserCubit extends Cubit<UserState> {
 
   void deleteTermConditions({required String id,}){
     emit(LoadingDeletePolicyState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.deleteTermConditions(id:id,token: token).
+    UserRepository.deleteTermConditions(id:id).
     then((value){
       if(value['success']??false){
         emit(SuccessAddPolicyState());
@@ -181,8 +177,7 @@ class UserCubit extends Cubit<UserState> {
       'content_ar':contactAr,
       'content':contactEn,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.addAboutWebsite(body:body,token: token).
+    UserRepository.addAboutWebsite(body:body).
     then((value){
       if(value['success']??false){
         emit(SuccessAddPolicyState());
@@ -206,8 +201,7 @@ class UserCubit extends Cubit<UserState> {
       'content_ar':contactAr,
       'content':contactEn,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.editAboutWebsite(body:body,token: token,id: id).
+   UserRepository.editAboutWebsite(body:body,id: id).
     then((value){
       if(value['success']??false){
         emit(SuccessEditPolicyState());
@@ -225,8 +219,7 @@ class UserCubit extends Cubit<UserState> {
 
   void deleteAboutWebsite({required String id,}){
     emit(LoadingDeletePolicyState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.deleteAboutWebsite(id:id,token: token).
+    UserRepository.deleteAboutWebsite(id:id).
     then((value){
       if(value['success']??false){
         emit(SuccessAddPolicyState());
@@ -263,8 +256,7 @@ class UserCubit extends Cubit<UserState> {
       'platform':name,
       'link':link,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.addSocialMedia(body:body,token: token).
+    UserRepository.addSocialMedia(body:body).
     then((value){
       if(value['success']??false){
         emit(SuccessAddSocialMediaState());
@@ -286,8 +278,7 @@ class UserCubit extends Cubit<UserState> {
       'platform':name,
       'link':link,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.editSocialMedia(body:body,token: token,id: id).
+   UserRepository.editSocialMedia(body:body,id: id).
     then((value){
       if(value['success']??false){
         emit(SuccessEditSocialMediaState());
@@ -305,8 +296,7 @@ class UserCubit extends Cubit<UserState> {
 
   void deleteSocialMedia({required String id,}){
     emit(LoadingDeleteSocialMediaState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.deleteSocialMedia(id:id,token: token).
+    UserRepository.deleteSocialMedia(id:id).
     then((value){
       if(value['success']??false){
         emit(SuccessAddSocialMediaState());
@@ -343,8 +333,7 @@ class UserCubit extends Cubit<UserState> {
       'open_time':openTime,
       'close_time':closeTime,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.addTimes(body:body,token: token).
+    UserRepository.addTimes(body:body).
     then((value){
       if(value['success']??false){
         emit(SuccessAddTimesState());
@@ -365,8 +354,7 @@ class UserCubit extends Cubit<UserState> {
       'open_time':openTime,
       'close_time':closeTime,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.editTimes(body:body,token: token,id: id).
+    UserRepository.editTimes(body:body,id: id).
     then((value){
       if(value['success']??false){
         emit(SuccessEditTimesState());
@@ -384,8 +372,7 @@ class UserCubit extends Cubit<UserState> {
 
   void deleteTimes({required String id,}){
     emit(LoadingDeleteTimesState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    UserRepository.deleteTimes(id:id,token: token).
+    UserRepository.deleteTimes(id:id).
     then((value){
       if(value['success']??false){
         emit(SuccessDeleteTimesState());
@@ -400,6 +387,4 @@ class UserCubit extends Cubit<UserState> {
       emit(ErrorDeleteTimesState());
     });
   }
-
-
 }

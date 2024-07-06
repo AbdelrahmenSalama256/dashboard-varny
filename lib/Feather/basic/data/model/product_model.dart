@@ -31,6 +31,10 @@ class ProductModel{
   DateCategoryModel ? subcategory;
   BrandModel ? brandModel;
 
+  String ? name;
+  double? totalPriceOfINQuantity;
+  String ? image;
+
   ProductModel(
       {this.id,
       this.subCategoryId,
@@ -57,6 +61,9 @@ class ProductModel{
       this.outQty,
       this.productImg,
       this.stocks,
+      this.name,
+      this.image,
+      this.totalPriceOfINQuantity,
       this.unitCost});
 
   factory ProductModel.jsonData(data){
@@ -83,6 +90,9 @@ class ProductModel{
       stocks: data['stocks'],
       subCategoryId: data['sub_category_id'],
       unitCost: data['unit_cost'],
+      name: data['name'],
+      image: data['image'],
+      totalPriceOfINQuantity: data['Total Price of IN Quantity']!=null? double.parse(data['Total Price of IN Quantity'].toString()):null,
       productImgUrl: data['product_img_url'],
       subcategory: data['sub_category'] !=null ? DateCategoryModel.jsonData(data['sub_category']) :null,
       category: data['category'] !=null ? DateCategoryModel.jsonData(data['category']): null,

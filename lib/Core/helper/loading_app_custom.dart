@@ -13,7 +13,7 @@ class LoadingAppCustom extends StatelessWidget {
         height: 65,
         width: 65,
         child: LoadingIndicator(
-            indicatorType: Indicator.semiCircleSpin,
+            indicatorType: Indicator.ballPulse,
             colors: [ColorData.primaryColor.withOpacity(0.2),ColorData.primaryColor.withOpacity(0.5),ColorData.primaryColor],
             strokeWidth: 10,
             pathBackgroundColor: ColorData.whiteColor,

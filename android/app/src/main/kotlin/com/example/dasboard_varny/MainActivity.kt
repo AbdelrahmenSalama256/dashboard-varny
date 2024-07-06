@@ -1,4 +1,4 @@
-package com.example.dasboard_varny
+package com.varny.dasboardvarny
 
 import io.flutter.embedding.android.FlutterActivity
 

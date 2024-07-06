@@ -31,6 +31,8 @@ class DateCategoryModel{
   String ? updatedAt;
   int ? parentId;
   ParentCategory ? parentCategory;
+  int ? sortOrder;
+  int ? sortNumberSub;
 
   DateCategoryModel(
       {this.id,
@@ -41,6 +43,8 @@ class DateCategoryModel{
       this.categoryNameEn,
       this.parentId, 
       this.parentCategory,
+      this.sortOrder,
+      this.sortNumberSub,
       this.deletedAt});
 
   factory DateCategoryModel.jsonData(data){
@@ -53,6 +57,8 @@ class DateCategoryModel{
       categoryNameEn: data['category_name_en'],
       deletedAt: data['deleted_at'],
       parentId: data['parent_id'],
+      sortOrder: data['sort_order'],
+      sortNumberSub: data['sort_number'],
       parentCategory: data['parent_category']!=null ? ParentCategory.jsonData(data['parent_category']): null
     );
   }

@@ -21,35 +21,14 @@ class InventoryReportCustom extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-         /* Text('Name Arabic: ${inventoryModel.nameAr??''}',style: Styles.textStyle16.copyWith(
-              color: ColorData.blackColor.withOpacity(0.7),
-              fontSize: Unit(context).getWidthSize*0.045,
-              fontWeight: FontWeightStyles.semiBold
-            //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-          )),*/
           SizedBox(height: SizeData.s10,),
-          Text('$index - Item: ${inventoryModel.nameEn??''}',style: Styles.textStyle16.copyWith(
+          Text('$index - Products : ${inventoryModel.nameEn??''}',style: Styles.textStyle16.copyWith(
               color: ColorData.blackColor.withOpacity(0.7),
               fontSize: Unit(context).getWidthSize*0.045,
               fontWeight: FontWeightStyles.semiBold
             //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
           )),
           SizedBox(height: SizeData.s10,),
-
-          ((inventoryModel.barCode??'')!='')?Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('BorCode : ${inventoryModel.barCode??''}',style: Styles.textStyle16.copyWith(
-                  color: ColorData.blackColor.withOpacity(0.7),
-                  fontSize: Unit(context).getWidthSize*0.045,
-                  fontWeight: FontWeightStyles.semiBold
-                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-              )),
-              SizedBox(height: SizeData.s10,),
-            ],
-          ):Container(),
 
           ((inventoryModel.inQty??'')!='')?Column(
            mainAxisSize: MainAxisSize.min,
@@ -79,6 +58,23 @@ class InventoryReportCustom extends StatelessWidget {
               fontWeight: FontWeightStyles.semiBold
             //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
           )),
+          SizedBox(height: SizeData.s10,),
+          ((inventoryModel.unitCost??'')!='')?
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Cost Price: ${inventoryModel.unitCost??''}',style: Styles.textStyle16.copyWith(
+                  color: ColorData.blackColor.withOpacity(0.7),
+                  fontSize: Unit(context).getWidthSize*0.045,
+                  fontWeight: FontWeightStyles.semiBold
+                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+              )),
+              SizedBox(height: SizeData.s10,),
+            ],
+          ):Container(),
+
           SizedBox(height: SizeData.s10,),
 
           ((inventoryModel.totalAmount??'')!='')?

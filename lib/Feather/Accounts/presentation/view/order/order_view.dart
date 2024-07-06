@@ -1,5 +1,4 @@
 
-import 'package:dasboard_varny/Core/function/show_dialog.dart';
 import 'package:dasboard_varny/Core/helper/loading_app_custom.dart';
 import 'package:dasboard_varny/Core/unit/app_router.dart';
 import 'package:dasboard_varny/Core/unit/color_data.dart';
@@ -82,37 +81,23 @@ class _OrderViewState extends State<OrderView> {
                                           mainAxisSize: MainAxisSize.min,
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text('Customer Name : ${cubit.orderList[index].customerName??''}',style: Styles.textStyle16.copyWith(
+                                            Text('${index+1} - Date : ${cubit.orderList[index].createdAt??''}',style: Styles.textStyle16.copyWith(
                                                 color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
-                                                fontWeight: FontWeightStyles.semiBold
-                                              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-                                            )),
-                                            SizedBox(height: SizeData.s10,),
-                                            Text('Address : ${cubit.orderList[index].customerAddressAdd??''}',style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
-                                                fontWeight: FontWeightStyles.semiBold
-                                              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-                                            )),
-                                            SizedBox(height: SizeData.s10,),
-                                            Text('Payment Method : ${cubit.orderList[index].paymentStatus??''}',style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
+                                                fontSize: Unit(context).getWidthSize*0.037,
                                                 fontWeight: FontWeightStyles.semiBold
                                               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                                             )),
                                             SizedBox(height: SizeData.s10,),
                                             Text('States : ${cubit.orderList[index].status?.trim()??''}',style: Styles.textStyle16.copyWith(
                                                 color: ColorData.primaryColor,
-                                                fontSize: Unit(context).getWidthSize*0.045,
+                                                fontSize: Unit(context).getWidthSize*0.037,
                                                 fontWeight: FontWeightStyles.semiBold
                                               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                                             )),
                                             SizedBox(height: SizeData.s10,),
-                                            Text('Date : ${cubit.orderList[index].updatedAt??''}',style: Styles.textStyle16.copyWith(
+                                            Text('Address : ${cubit.orderList[index].customerAddressAdd??''}',style: Styles.textStyle16.copyWith(
                                                 color: ColorData.blackColor.withOpacity(0.7),
-                                                fontSize: Unit(context).getWidthSize*0.045,
+                                                fontSize: Unit(context).getWidthSize*0.037,
                                                 fontWeight: FontWeightStyles.semiBold
                                               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                                             )),

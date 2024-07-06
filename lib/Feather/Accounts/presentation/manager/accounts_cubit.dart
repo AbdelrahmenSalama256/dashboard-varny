@@ -1,5 +1,7 @@
 
-import 'package:dasboard_varny/Core/helper/shared_pref_services.dart';
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:dasboard_varny/Core/unit/constant_data.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/bill_model.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/cash_model.dart';
@@ -13,6 +15,8 @@ import 'package:dasboard_varny/Feather/basic/data/model/product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 
 
 class  AccountsCubit extends Cubit<AccountsState> {
@@ -25,8 +29,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getVendors(){
     emit(LeadingGetVendorState());
     vendorList=[];
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getVendors(token: token).
+    AccountsRepository.getVendors().
     then((value){
       vendorList = value;
       emit(SuccessGetVendorState());
@@ -42,8 +45,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
     Map<String, dynamic> body={
       'query':text
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getSearchVendors(token: token,body: body).
+    AccountsRepository.getSearchVendors(body: body).
     then((value){
       vendorList = value;
       emit(SuccessGetVendorState());
@@ -61,8 +63,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
       'contact_person':contactPerson,
       'phone_number':phoneNumber,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.addVendors(body:body,token: token).
+    AccountsRepository.addVendors(body:body).
     then((value){
       if(value['success']??false){
         emit(SuccessAddVendorState());
@@ -85,8 +86,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
       'contact_person':contactPerson,
       'phone_number':phoneNumber,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.editVendors(body:body,token: token , idVendor: idVendor).
+    AccountsRepository.editVendors(body:body , idVendor: idVendor).
     then((value){
       if(value['success']??false){
         emit(SuccessAddVendorState());
@@ -104,11 +104,10 @@ class  AccountsCubit extends Cubit<AccountsState> {
 
   void deleteVendor({required String id,}){
     emit(LeadingDeleteVendorState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.deleteVendors(idVendor:id,token: token).
+   AccountsRepository.deleteVendors(idVendor:id,).
     then((value){
       if(value['success']??false){
-        emit(SuccessAddVendorState());
+        emit(SuccessDeleteVendorState());
         debugPrint('Success Delete Vendor');
         getVendors();
       }else{
@@ -128,8 +127,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getInventoryReports(){
     emit(LeadingGetInventoryReportsState());
     inventoryModel=null;
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getInventoryReports(token: token).
+    AccountsRepository.getInventoryReports().
     then((value){
       inventoryModel = value;
       emit(SuccessGetInventoryReportsState());
@@ -146,8 +144,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
     Map<String,dynamic > body ={
       'search':search
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getSearchInventoryReports(token: token, body: body).
+   AccountsRepository.getSearchInventoryReports(body: body).
     then((value){
       inventoryModel = value;
       emit(SuccessGetInventoryReportsState());
@@ -158,17 +155,16 @@ class  AccountsCubit extends Cubit<AccountsState> {
     });
   }
 
-  String pdfPathInventory='';
   void getPdfInventoryReports(){
     emit(LeadingGetPdfInventoryState());
-    pdfPathInventory='';
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getPdfInventory(token: token,).
+    pdfPath = null;
+    AccountsRepository.getPdfInventory().
     then((value){
       if(value['success']??false){
-        pdfPathInventory = value['pdf_path'];
+        getPdfBytesFromUrl('${ConstantData.pathReportPdf}${value['pdf_path']}').then((value){
+          storePdfBytesToFile(bytes: value, name: 'InventoryVarny');
+        });
         emit(SuccessGetPdfInventoryState());
-        print(pdfPathInventory);
         debugPrint('Success Get Pdf Inventory Reports');
       }else{
         debugPrint('Error Get Pdf Inventory Reports');
@@ -185,8 +181,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getStockReports(){
     emit(LeadingGetInventoryReportsState());
     stockList=[];
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getStockReports(token: token).
+    AccountsRepository.getStockReports().
     then((value){
       stockList = value;
       emit(SuccessGetInventoryReportsState());
@@ -201,8 +196,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getCustomerReports(){
     emit(LeadingGetInventoryReportsState());
     customerList=[];
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getCustomerReports(token: token).
+    AccountsRepository.getCustomerReports().
     then((value){
       customerList = value;
       emit(SuccessGetInventoryReportsState());
@@ -214,8 +208,8 @@ class  AccountsCubit extends Cubit<AccountsState> {
   }
 
   bool isShowFilters=false;
-  void changeShowFilters(){
-    isShowFilters = !isShowFilters;
+  void changeShowFilters(bool val){
+    isShowFilters = val;
     emit(AnyAccountsState());
   }
 
@@ -274,7 +268,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getSalesReports(){
     emit(LeadingGetSalesReportsState());
     salesList=[];
-    pdfPathSales='';
+    pdfPath=null;
     Map<String,dynamic> queryParams={
       'filter':filter,
     };
@@ -288,8 +282,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
         'end_date':endDateFilter
       });
     }
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getSalesReports(token: token,queryParams: queryParams).
+    AccountsRepository.getSalesReports(queryParams: queryParams).
     then((value){
       salesList = value;
       emit(SuccessGetSalesReportsState());
@@ -301,10 +294,17 @@ class  AccountsCubit extends Cubit<AccountsState> {
     });
   }
 
-  String pdfPathSales='';
+  double get totalSumSalesReport{
+    double p=0;
+    salesList.forEach((element) {
+      p += double.parse(element.totalPrice??'0');
+    });
+    return p;
+  }
+
   void getPdfSalesReports(){
     emit(LeadingGetPdfSalesState());
-    pdfPathSales='';
+    pdfPath='';
     Map<String,dynamic> body={
       'filter':filter,
     };
@@ -318,20 +318,85 @@ class  AccountsCubit extends Cubit<AccountsState> {
         'end_date':endDateFilter
       });
     }
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getPdfSales(token: token,body: body).
+    AccountsRepository.getPdfSales(body: body).
     then((value){
       if(value['success']??false){
-        pdfPathSales = value['pdf_path'];
+        getPdfBytesFromUrl('${ConstantData.pathReportPdf}${value['pdf_path']}').then((value){
+          storePdfBytesToFile(bytes: value, name: 'SalesVarny');
+        });
         emit(SuccessGetPdfSalesState());
         debugPrint('Success Get Pdf Sales Reports');
       }else{
         debugPrint('Error Get Pdf Sales Reports');
-        emit(ErrorGetInventoryReportsState());
+        emit(ErrorGetSalesReportsState());
       }
     }).onError((error, stackTrace){
       debugPrint('Error Get Pdf Sales Reports ${error.toString()}');
       emit(ErrorGetSalesReportsState());
+    });
+  }
+
+  BillModel ? purchaseModel;
+  void getPurchaseReports(){
+    emit(LeadingGetPurchasesReportsState());
+    purchaseModel = null;
+    pdfPath=null;
+    Map<String,dynamic> queryParams={
+      'filter':filter,
+    };
+    if(startDateFilter!=null){
+      queryParams.addAll({
+        'start_date':startDateFilter
+      });
+    }
+    if(endDateFilter!=null){
+      queryParams.addAll({
+        'end_date':endDateFilter
+      });
+    }
+    AccountsRepository.getPurchasesReports(queryParams: queryParams).
+    then((value){
+      purchaseModel = value;
+      emit(SuccessGetPurchasesReportsState());
+      debugPrint('Success Get Purchases Reports');
+      getPdfPurchasesReports();
+    }).onError((error, stackTrace){
+      debugPrint('Error Get Purchases Reports ${error.toString()}');
+      emit(ErrorGetPurchasesReportsState());
+    });
+  }
+
+  void getPdfPurchasesReports(){
+    emit(LeadingGetPdfPurchasesState());
+    pdfPath = null;
+    Map<String,dynamic> body={
+      'filter':filter,
+    };
+    if(startDateFilter!=null){
+      body.addAll({
+        'start_date':startDateFilter
+      });
+    }
+    if(endDateFilter!=null){
+      body.addAll({
+        'end_date':endDateFilter
+      });
+    }
+    AccountsRepository.getPdfPurchases(body: body).
+    then((value){
+      if(value['success']??false){
+        getPdfBytesFromUrl('${ConstantData.pathReportPdf}${value['pdf_path']}').then((value){
+          storePdfBytesToFile(bytes: value, name: 'PurchasesVarny');
+        });
+        emit(SuccessGetPdfPurchasesState());
+        debugPrint('Success Get Pdf Purchases Reports');
+      }else{
+        debugPrint('Error Get Pdf Purchases Reports');
+        emit(ErrorGetPurchasesReportsState());
+      }
+    }).onError((error, stackTrace){
+      debugPrint('Error Get Pdf Purchases Reports ${error.toString()}');
+      emit(ErrorGetPurchasesReportsState());
     });
   }
 
@@ -352,8 +417,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
         'end_date':endDateFilter
       });
     }
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getSearchSalesReports(token: token, body: body).
+    AccountsRepository.getSearchSalesReports(body: body).
     then((value){
       salesList=value;
       emit(SuccessGetSalesReportsState());
@@ -381,8 +445,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
         'end_date':endDateFilter
       });
     }
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getCashReports(token: token,queryParams: queryParams).
+    AccountsRepository.getCashReports(queryParams: queryParams).
     then((value){
       cashModel = value;
       emit(SuccessGetCashReportsState());
@@ -399,8 +462,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getBills(){
     emit(LeadingGetBillsState());
     billList=[];
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getBills(token: token,).
+    AccountsRepository.getBills().
     then((value){
       billList = value;
       emit(SuccessGetBillsState());
@@ -411,6 +473,24 @@ class  AccountsCubit extends Cubit<AccountsState> {
     });
   }
 
+  void deleteBill({required String id,}){
+    emit(LeadingDeleteBillsState());
+    AccountsRepository.deleteBill(idBill:id).
+    then((value){
+      if(value['success']??false){
+        emit(SuccessDeleteBillsState());
+        debugPrint('Success Delete Bills');
+        getBills();
+      }else{
+        debugPrint('Error Delete Bills');
+        emit(ErrorDeleteBillsState());
+      }
+    }).onError((error, stackTrace){
+      debugPrint('Error Delete Bills ${error.toString()}');
+      emit(ErrorDeleteBillsState());
+    });
+  }
+
   List<ProductBill> productBill=[];
 
   void clearProduct(){
@@ -418,7 +498,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
     emit(AnyAccountsState());
   }
 
-  void addBillProduct({required int id, required String nameAr ,required String nameEn, required String image,required int inQty,required int unitCost}){
+  void addBillProduct({required int id, required String nameAr ,required String nameEn, required String image,required int inQty,required double unitCost}){
     productBill.add(ProductBill(
       id: id,
       nameAr: nameAr,
@@ -437,7 +517,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
     }
     emit(AnyAccountsState());
   }
-  void editItemBillProduct({required int id , required String nameAr,required String nameEn , required String image,required int inQty,required int unitCost}){
+  void editItemBillProduct({required int id , required String nameAr,required String nameEn , required String image,required int inQty,required double unitCost}){
     if(productBill.any((element) => element.id == id)){
       int index = productBill.indexWhere((element) => element.id == id);
       productBill.removeAt(index);
@@ -462,8 +542,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
       'products':productBill.map((e) => e.toJson()).toList(),
     };
     print('uuu$body');
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.addBill(body:body,token: token).
+    AccountsRepository.addBill(body:body).
     then((value){
       if(value['success']??false){
         String pdfLink = value['msg'].toString().split(':').last.trim();
@@ -497,8 +576,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
       'products':productBill.map((e) => e.toJson()).toList(),
     };
     print('uuu$body');
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.editBill(body:body,token: token,id: idBill).
+    AccountsRepository.editBill(body:body,id: idBill).
     then((value){
       if(value['success']??false){
         emit(SuccessEditBillState());
@@ -536,9 +614,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
         'product_name': search
       });
     }
-
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getProductsBill(body:body,token: token).
+    AccountsRepository.getProductsBill(body:body).
     then((value){
       productBillList = value;
       debugPrint('Success Get Products Bill}');
@@ -556,10 +632,9 @@ class  AccountsCubit extends Cubit<AccountsState> {
   void getOrders(){
     emit(LeadingGetOrdersState());
     orderList=[];
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getOrders(token: token,).
+    AccountsRepository.getOrders().
     then((value){
-      orderList = value;
+      orderList = value.reversed.toList();
       emit(SuccessGetOrdersState());
       debugPrint('Success Get Orders');
     }).onError((error, stackTrace){
@@ -568,15 +643,16 @@ class  AccountsCubit extends Cubit<AccountsState> {
     });
   }
 
-  String pdfOrder='';
+
   void getPdfOrders({required String idOrder}){
     emit(LeadingGetOrdersPdfState());
-    pdfOrder='';
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.getPdfOrder(token: token,idOrder: idOrder).
+    pdfPath=null;
+    AccountsRepository.getPdfOrder(idOrder: idOrder).
     then((value){
       if(value['success']??false){
-        pdfOrder=value['pdf_path'];
+        getPdfBytesFromUrl('${ConstantData.pathReportPdf}${value['pdf_path']}').then((value){
+          storePdfBytesToFile(bytes: value, name: 'OrderVarny');
+        });
         emit(SuccessGetOrdersPdfState());
         debugPrint('Success Get Pdf Orders');
       }else{
@@ -594,8 +670,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
     Map<String,dynamic> body={
       'status':status,
     };
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.changeStatusOrder(token: token,idOrder: idOrder,body: body).
+    AccountsRepository.changeStatusOrder(idOrder: idOrder,body: body).
     then((value){
       if(value['success']??false){
         emit(SuccessChangeStatusOrderState());
@@ -613,8 +688,7 @@ class  AccountsCubit extends Cubit<AccountsState> {
 
   void deleteOrders({required String idOrder}){
     emit(LeadingDeleteOrdersState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    AccountsRepository.deleteOrders(token: token,idOrder: idOrder).
+    AccountsRepository.deleteOrders(idOrder: idOrder).
     then((value){
       if(value['success']??false){
         emit(SuccessDeleteOrdersState());
@@ -629,5 +703,98 @@ class  AccountsCubit extends Cubit<AccountsState> {
       emit(ErrorDeleteOrdersState());
     });
   }
+
+  void editOrder({required String idOrder , required String note,required String address,required String longitude,required String latitude,required String phone }){
+    emit(LeadingEditOrdersState());
+    List body=[];
+    listProductsInOrder.forEach((element) {
+      body.add({
+        "product_id": element.productId,
+        "quantity": element.quantity,
+        "note": note,
+        "address": address,
+        "longitude": longitude,
+        "latitude": "$latitude",
+        "phone": int.parse(phone)
+      });
+    });
+
+    print('tt$body');
+
+
+
+    AccountsRepository.editOrders(idOrder: idOrder,body: body).
+    then((value){
+      if(value['success']??false){
+        emit(SuccessEditOrdersState());
+        debugPrint('Success Edit Orders');
+        getOrders();
+      }else{
+        debugPrint('Filed Edit Orders');
+        emit(FiledEditOrdersState(msg: value['msg']??''));
+      }
+    }).onError((error, stackTrace){
+      debugPrint('Error Edit Orders ${error.toString()}');
+      emit(ErrorEditOrdersState());
+    });
+  }
+
+
+  List<ProductOrderModel> listProductsInOrder=[];
+  void selectProductsOrder(List<ProductOrderModel> proList) {
+    listProductsInOrder = [];
+    listProductsInOrder = proList;
+    emit(AnyAccountsState());
+  }
+
+  void selectOnlyProductsOrder(ProductOrderModel product) {
+    if(listProductsInOrder.any((element) => element.productId == product.productId)){
+      listProductsInOrder.firstWhere((element) => element.productId == product.productId).quantity  = (listProductsInOrder.firstWhere((element) => element.productId == product.productId).quantity??0) + 1;
+    }else{
+      listProductsInOrder.add(product);
+    }
+
+    emit(AnyAccountsState());
+  }
+
+  void addProductsOrder({required bool isAdd , required int idProduct}){
+    if(isAdd){
+      listProductsInOrder.firstWhere((element) => element.productId == idProduct).quantity  = (listProductsInOrder.firstWhere((element) => element.productId == idProduct).quantity??0) + 1;
+    }else{
+      listProductsInOrder.firstWhere((element) => element.productId == idProduct).quantity  = (listProductsInOrder.firstWhere((element) => element.productId == idProduct).quantity??0) - 1;
+      if((listProductsInOrder.firstWhere((element) => element.productId == idProduct).quantity??0) == 0){
+        listProductsInOrder.removeWhere((element) => element.productId == idProduct);
+      }
+    }
+    emit(AnyAccountsState());
+  }
+
+  double get TotalPriceProductOrders{
+    double price=0;
+    listProductsInOrder.forEach((element) {
+      price += ((element.quantity??0)* (double.parse(element.unitCostPro??'0')));
+    });
+    return price;
+}
+
+  Future<Uint8List> getPdfBytesFromUrl(String pdfUrl) async {
+    final response = await http.get(Uri.parse(pdfUrl));
+    Uint8List bytes = response.bodyBytes;
+    return bytes;
+  }
+
+  String? pdfPath;
+  Future storePdfBytesToFile({required Uint8List bytes,required String name}) async {
+    pdfPath=null;
+    String filename = name;
+    final dir = await getApplicationDocumentsDirectory();
+
+    final file = File('${dir.path}/$filename.pdf');
+    await file.writeAsBytes(bytes);
+    pdfPath = file.path;
+    emit(AnyAccountsState());
+  }
+
+
 
 }

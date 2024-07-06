@@ -60,7 +60,7 @@ class CardProductCustom extends StatelessWidget {
                   children: [
                     Text(productModel.nameEn??'',style: Styles.textStyle16.copyWith(
                         color: ColorData.blackColor.withOpacity(0.7),
-                        fontSize: Unit(context).getWidthSize*0.045,
+                        fontSize: Unit(context).getWidthSize*0.04,
                         fontWeight: FontWeightStyles.semiBold
                       //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                     )),
@@ -68,87 +68,95 @@ class CardProductCustom extends StatelessWidget {
 
                     Text(productModel.nameAr??'',style: Styles.textStyle16.copyWith(
                         color: ColorData.blackColor.withOpacity(0.7),
-                        fontSize: Unit(context).getWidthSize*0.045,
+                        fontSize: Unit(context).getWidthSize*0.04,
                         fontWeight: FontWeightStyles.semiBold
                       //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                     )),
                   ],
                 )),
-                SizedBox(width: SizeData.s20,),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    InkWell(
-                      onTap: (){
-                        GoRouter.of(context).push(AppRouter.kDetailsProductView,
-                            extra: productModel);
-                      },
-                      child: Icon(IconlyLight.show,
-                        color: ColorData.blueColor,
-                        size: Unit(context).getWidthSize*0.1,),
-                    ),
-                  ],
-                ),
               ],
             ),
             SizedBox(height: SizeData.s10,),
-            Text('Stock : ${productModel.stocks.toString()??''}',style: Styles.textStyle16.copyWith(
-                color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
-                fontWeight: FontWeightStyles.semiBold
-              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-            )),
             Text('Bar-Code : ${productModel.barCode??''}',style: Styles.textStyle16.copyWith(
                 color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
+                fontSize: Unit(context).getWidthSize*0.04,
                 fontWeight: FontWeightStyles.semiBold
               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
             )),
             SizedBox(height: SizeData.s10,),
-            Text('inQty : ${productModel.inQty.toString()??''}',style: Styles.textStyle16.copyWith(
+            Text('in Qty : ${productModel.inQty.toString()??''}',style: Styles.textStyle16.copyWith(
                 color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
+                fontSize: Unit(context).getWidthSize*0.04,
                 fontWeight: FontWeightStyles.semiBold
               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
             )),
             SizedBox(height: SizeData.s10,),
-            Text('outQty : ${productModel.outQty.toString()??''}',style: Styles.textStyle16.copyWith(
+            Text('out Qty : ${productModel.outQty.toString()??''}',style: Styles.textStyle16.copyWith(
                 color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
+                fontSize: Unit(context).getWidthSize*0.04,
                 fontWeight: FontWeightStyles.semiBold
               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
             )),
+            SizedBox(height: SizeData.s10,),
+            Text('Stock : ${productModel.stocks.toString()??''}',style: Styles.textStyle16.copyWith(
+                color: ColorData.blackColor.withOpacity(0.7),
+                fontSize: Unit(context).getWidthSize*0.04,
+                fontWeight: FontWeightStyles.semiBold
+              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+            )),
+            SizedBox(height: SizeData.s10,),
+            Text('Sales Price : ${productModel.price??''}',style: Styles.textStyle16.copyWith(
+                color: ColorData.blackColor.withOpacity(0.7),
+                fontSize: Unit(context).getWidthSize*0.04,
+                fontWeight: FontWeightStyles.semiBold
+              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+            )),
+            SizedBox(height: SizeData.s10,),
 
-            SizedBox(height: SizeData.s10,),
-            Text('Price : ${productModel.price??''}',style: Styles.textStyle16.copyWith(
-                color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
-                fontWeight: FontWeightStyles.semiBold
-              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-            )),
-            SizedBox(height: SizeData.s10,),
-            Text('Discount : ${productModel.discount??''}',style: Styles.textStyle16.copyWith(
-                color: ColorData.blackColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
-                fontWeight: FontWeightStyles.semiBold
-              //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-            )),
-            SizedBox(height: SizeData.s10,),
+            ((productModel.discount??0) !=0)?
+            Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+             mainAxisAlignment: MainAxisAlignment.start,
+             mainAxisSize: MainAxisSize.min,
+             children: [
+               Text('Discount : ${productModel.discount??'0'} %',style: Styles.textStyle16.copyWith(
+                   color: ColorData.primaryColor,
+                   fontSize: Unit(context).getWidthSize*0.04,
+                   fontWeight: FontWeightStyles.semiBold
+                 //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+               )),
+               SizedBox(height: SizeData.s10,),
+               Text('Start Discount : ${productModel.discountStart??''}',style: Styles.textStyle16.copyWith(
+                   color: ColorData.blackColor.withOpacity(0.7),
+                   fontSize: Unit(context).getWidthSize*0.04,
+                   fontWeight: FontWeightStyles.semiBold
+                 //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+               )),
+               SizedBox(height: SizeData.s10,),
+
+               Text('End Discount : ${productModel.discountEnd??''}',style: Styles.textStyle16.copyWith(
+                   color: ColorData.blackColor.withOpacity(0.7),
+                   fontSize: Unit(context).getWidthSize*0.04,
+                   fontWeight: FontWeightStyles.semiBold
+                 //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+               )),
+               SizedBox(height: SizeData.s10,),
+             ],
+           ):Container(),
+
             Text('Final Price : ${productModel.finalPrice??''}',style: Styles.textStyle16.copyWith(
-                color: ColorData.primaryColor.withOpacity(0.7),
-                fontSize: Unit(context).getWidthSize*0.045,
+                color: ColorData.primaryColor,
+                fontSize: Unit(context).getWidthSize*0.04,
                 fontWeight: FontWeightStyles.semiBold
               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
             )),
-            SizedBox(height: SizeData.s10,),
+           /* SizedBox(height: SizeData.s10,),
             Text('Offer : ${(((productModel.discount??0)/(productModel.price??0))*100).toStringAsFixed(2)}%',style: Styles.textStyle16.copyWith(
                 color: ColorData.primaryColor.withOpacity(0.7),
                 fontSize: Unit(context).getWidthSize*0.045,
                 fontWeight: FontWeightStyles.semiBold
               //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
-            )),
+            )),*/
 
             SizedBox(height: SizeData.s10,),
             (isNotShowDelete??false || (productModel.stocks??0)>0)?
@@ -176,8 +184,6 @@ class CardProductCustom extends StatelessWidget {
                 SizedBox(height: SizeData.s10,),
               ],
             ),
-
-
           ],
         ),
       ),

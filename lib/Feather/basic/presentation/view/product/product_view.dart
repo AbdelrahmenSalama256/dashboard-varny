@@ -36,7 +36,7 @@ class _ProductViewState extends State<ProductView> {
           return Scaffold(
             backgroundColor: ColorData.whiteColor,
               appBar: AppBar(
-                title: const Text('Product'),
+                title: const Text('Products'),
               ),
               body:  Column(
                 mainAxisAlignment: MainAxisAlignment.start,

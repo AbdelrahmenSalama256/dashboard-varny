@@ -62,8 +62,8 @@ class HomeView extends StatelessWidget {
                          fct: (){
                            GoRouter.of(context).push(AppRouter.kBrandView);
                          },
-                         icons: Icons.backup_table_outlined,
-                         color: ColorData.blackColor,
+                         icons: Icons.ac_unit,
+                         color: ColorData.purpleColor,
                        ),
 
                        CardHomeCustom(
@@ -140,6 +140,22 @@ class HomeView extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
+                        CardHomeCustom(
+                          title: 'Notifications',
+                          fct: (){
+                          },
+                          icons: Icons.notifications_none,
+                          color: ColorData.primaryColor,
+                        ),
+
+                        CardHomeCustom(
+                          title: 'Reviews',
+                          fct: (){
+                          },
+                          icons: Icons.star,
+                          color: ColorData.greenColor,
+                        ),
+
                         CardHomeCustom(
                           title: 'Working Hours',
                           fct: (){

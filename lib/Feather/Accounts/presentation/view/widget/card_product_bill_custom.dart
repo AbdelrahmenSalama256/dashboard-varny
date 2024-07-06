@@ -13,7 +13,7 @@ class CardProductBillCustom extends StatelessWidget {
   final String nameEn ;
   final String nameAr ;
   int? inQty ;
-  int? unitCost ;
+  double? unitCost ;
   CardProductBillCustom({Key? key, required this.image,this.inQty, this.unitCost, required this.nameEn, required this.nameAr,}) : super(key: key);
 
   @override
@@ -58,11 +58,13 @@ class CardProductBillCustom extends StatelessWidget {
             ],
           ),
           SizedBox(height: SizeData.s10,),
-          (inQty!=null)?
+          
+
+          (unitCost!=null && inQty!=null)?
           Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text('Qty : $inQty',style: Styles.textStyle16.copyWith(
                   color: ColorData.blackColor,
@@ -71,22 +73,24 @@ class CardProductBillCustom extends StatelessWidget {
                 //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
               )),
               SizedBox(height: SizeData.s10,),
-            ],
-          ):Container(),
-
-          (unitCost!=null)?
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text('Unit Price : $unitCost',style: Styles.textStyle16.copyWith(
+              
+              Text('Cost Price : $unitCost',style: Styles.textStyle16.copyWith(
                   color: ColorData.blackColor,
                   fontSize: Unit(context).getWidthSize*0.035,
                   fontWeight: FontWeightStyles.semiBold
                 //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
               )),
               SizedBox(height: SizeData.s10,),
+
+              Text('Amount : ${((inQty??0) * (unitCost??0)).toStringAsFixed(2)}',style: Styles.textStyle16.copyWith(
+                  color: ColorData.primaryColor,
+                  fontSize: Unit(context).getWidthSize*0.035,
+                  fontWeight: FontWeightStyles.semiBold
+                //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+              )),
+              SizedBox(height: SizeData.s10,),
+              
+              
             ],
           ):Container(),
 

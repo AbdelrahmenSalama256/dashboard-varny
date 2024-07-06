@@ -55,8 +55,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteBanner({required String idBanner}){
       emit(LeadingDeleteBannerState());
-      String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-      BasicRepository.deleteBanner(idBanner: idBanner,token: token).then((value){
+      BasicRepository.deleteBanner(idBanner: idBanner,).then((value){
         if(value['success']??false){
           emit(SuccessDeleteBannerState());
           debugPrint('Success Delete Banner');
@@ -128,8 +127,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteBrand({required String idBanner}){
     emit(LeadingDeleteBrandState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteBrand(idBrand: idBanner,token: token).then((value){
+    BasicRepository.deleteBrand(idBrand: idBanner).then((value){
       if(value['success']??false){
         emit(SuccessDeleteBrandState());
         debugPrint('Success Delete Brand');
@@ -252,8 +250,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteCategory({required String idCategory}){
     emit(LeadingDeleteCategoryState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteCategory(idCategory: idCategory,token: token).then((value){
+    BasicRepository.deleteCategory(idCategory: idCategory).then((value){
       if(value['success']??false){
         emit(SuccessDeleteCategoryState());
         debugPrint('Success Delete Category');
@@ -280,7 +277,7 @@ class BasicCubit extends Cubit<BasicState> {
     emit(AnyBasicState());
   }
 
-  void addCategory({required String titleAr , required String titleEn})async{
+  void addCategory({required String titleAr , required String titleEn , required String sortOrder})async{
     emit(LeadingAddCategoryState());
     var request = http.MultipartRequest('POST', Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}categories',),);
     request.headers.addAll(ConstantData.header);
@@ -294,6 +291,7 @@ class BasicCubit extends Cubit<BasicState> {
 
     request.fields['category_name_ar'] = titleAr;
     request.fields['category_name_en'] = titleEn;
+    request.fields['sort_order'] = sortOrder;
 
     var res = await request.send();
     var response = await http.Response.fromStream(res);
@@ -319,7 +317,7 @@ class BasicCubit extends Cubit<BasicState> {
     }
   }
 
-  void editCategory({required String titleAr , required String titleEn,required String idCategory})async{
+  void editCategory({required String titleAr , required String titleEn,required String idCategory , required String sortOrder})async{
     emit(LeadingEditCategoryState());
     var request = http.MultipartRequest('POST', Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}categories/$idCategory',),);
     request.headers.addAll(ConstantData.header);
@@ -333,6 +331,7 @@ class BasicCubit extends Cubit<BasicState> {
 
     request.fields['category_name_ar'] = titleAr;
     request.fields['category_name_en'] = titleEn;
+    request.fields['sort_order'] = sortOrder;
 
     var res = await request.send();
     var response = await http.Response.fromStream(res);
@@ -390,8 +389,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteSubCategory({required String idSubCategory}){
     emit(LeadingDeleteSubCategoryState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteSubCategory(idCategory: idSubCategory,token: token).then((value){
+    BasicRepository.deleteSubCategory(idCategory: idSubCategory).then((value){
       if(value['success']??false){
         emit(SuccessDeleteSubCategoryState());
         debugPrint('Success Delete Sub Category');
@@ -418,7 +416,7 @@ class BasicCubit extends Cubit<BasicState> {
     emit(AnyBasicState());
   }
 
-  void addSubCategory({required String titleAr , required String titleEn , required int parentId})async{
+  void addSubCategory({required String titleAr , required String titleEn , required int parentId , required String sortOrder})async{
     emit(LeadingAddSubCategoryState());
     var request = http.MultipartRequest('POST', Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}sub-categories',),);
     request.headers.addAll(ConstantData.header);
@@ -433,6 +431,7 @@ class BasicCubit extends Cubit<BasicState> {
     request.fields['category_name_ar'] = titleAr;
     request.fields['category_name_en'] = titleEn;
     request.fields['parent_id'] = '$parentId';
+    request.fields['sort_order'] = sortOrder;
 
     var res = await request.send();
     var response = await http.Response.fromStream(res);
@@ -458,7 +457,7 @@ class BasicCubit extends Cubit<BasicState> {
     }
   }
 
-  void editSubCategory({required String titleAr , required String titleEn,required String idSubCategory , required int parentId})async{
+  void editSubCategory({required String titleAr , required String titleEn,required String idSubCategory , required int parentId , required String sortOrder})async{
     emit(LeadingEditSubCategoryState());
     var request = http.MultipartRequest('POST', Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}sub-categories/$idSubCategory',),);
     request.headers.addAll(ConstantData.header);
@@ -473,6 +472,7 @@ class BasicCubit extends Cubit<BasicState> {
     request.fields['category_name_ar'] = titleAr;
     request.fields['category_name_en'] = titleEn;
     request.fields['parent_id'] = '$parentId';
+    request.fields['sort_order'] = sortOrder;
 
     var res = await request.send();
     var response = await http.Response.fromStream(res);
@@ -555,8 +555,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteProduct({required String idProduct,required String pageName ,String? id}){
     emit(LeadingDeleteProductsState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteProduct(idProduct: idProduct,token: token).then((value){
+    BasicRepository.deleteProduct(idProduct: idProduct).then((value){
       if(value['success']??false){
         emit(SuccessDeleteProductsState());
         debugPrint('Success Delete Product');
@@ -613,6 +612,11 @@ class BasicCubit extends Cubit<BasicState> {
       debugPrint('Error Get Product By Sub Category ${error.toString()}');
       emit(ErrorGetProductBySubCategoryState());
     });
+  }
+
+  void deleteProductCategory(){
+    productCategory=[];
+    emit(AnyBasicState());
   }
 
   List<ProductModel> searchProducts=[];
@@ -798,8 +802,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteNewArrivalProduct({required String idProduct}){
     emit(LeadingDeleteNewArrivalProductState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteNewArrivalProduct(token: token ,idProduct: idProduct).
+    BasicRepository.deleteNewArrivalProduct(idProduct: idProduct).
     then((value){
       debugPrint('Success Delete New Arrival Product');
       emit(SuccessDeleteNewArrivalProductState());
@@ -827,8 +830,7 @@ class BasicCubit extends Cubit<BasicState> {
 
   void deleteTrendingNowProduct({required String idProduct}){
     emit(LeadingDeleteTrendingNowProductState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
-    BasicRepository.deleteTrendingNowProduct(token: token ,idProduct: idProduct).
+    BasicRepository.deleteTrendingNowProduct(idProduct: idProduct).
     then((value){
       debugPrint('Success Delete Trending Now Product');
       emit(SuccessDeleteTrendingNowProductState());
@@ -840,7 +842,7 @@ class BasicCubit extends Cubit<BasicState> {
   }
 
   List<int> idList=[];
-  int comNumberLength=10;
+  int comNumberLength=30;
 
   List<ProductModel> productsTrendingNowList=[];
   void getAllProductsTrendingNow({required bool isTrendingNow}){
@@ -902,12 +904,11 @@ class BasicCubit extends Cubit<BasicState> {
 
   void addProductsInTrendingNow(){
     emit(LeadingAddTrendingNowProductState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     Map<String , dynamic > body = {
       'product_ids': idList.map((e) => e).toList()
     };
     debugPrint(body.toString());
-    BasicRepository.addProductsInTrendingNow(token: token ,body: body).
+    BasicRepository.addProductsInTrendingNow(body: body).
     then((value){
       if(value['success']??false){
         debugPrint('Success Add Trending Now Product');
@@ -925,12 +926,11 @@ class BasicCubit extends Cubit<BasicState> {
 
   void addProductsInNewArrival(){
     emit(LeadingAddNewArrivalProductState());
-    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     Map<String , dynamic > body = {
       'product_ids': idList.map((e) => e).toList()
     };
     debugPrint(body.toString());
-    BasicRepository.addProductsInNewArrival(token: token ,body: body).
+    BasicRepository.addProductsInNewArrival(body: body).
     then((value){
       if(value['success']??false){
         debugPrint('Success Add New Arrival Product');
@@ -945,11 +945,4 @@ class BasicCubit extends Cubit<BasicState> {
       emit(ErrorAddNewArrivalProductState());
     });
   }
-
-
-
-
-
-
-
 }

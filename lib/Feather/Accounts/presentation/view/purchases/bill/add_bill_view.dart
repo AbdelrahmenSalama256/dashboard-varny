@@ -4,6 +4,7 @@ import 'package:dasboard_varny/Core/helper/error_app_custom.dart';
 import 'package:dasboard_varny/Core/helper/loading_app_custom.dart';
 import 'package:dasboard_varny/Core/unit/app_router.dart';
 import 'package:dasboard_varny/Core/unit/color_data.dart';
+import 'package:dasboard_varny/Core/unit/font_weiget_data.dart';
 import 'package:dasboard_varny/Core/unit/size_data.dart';
 import 'package:dasboard_varny/Core/unit/styles.dart';
 import 'package:dasboard_varny/Core/unit/unit.dart';
@@ -46,19 +47,19 @@ class _AddBillViewState extends State<AddBillView> {
     BlocProvider.of<AccountsCubit>(context).getVendors();
     if(widget.isEdit){
       paymentMethod = widget.detailsBillModel.paymentMethod??'';
-      vendorId = (widget.detailsBillModel.vendorId??0).toString();
+      vendorId = (widget.detailsBillModel.vendorId??-1).toString();
+
       widget.detailsBillModel.products?.forEach((element) {
+        print(element.productImg??'');
         BlocProvider.of<AccountsCubit>(context).addBillProduct(
             id: element.id??-1,
             nameAr: element.nameAr??'',
-            nameEn:  element.nameEn??'',
-            image: element.productImg??'',
+            nameEn:  element.nameEn??element.name??'',
+            image: element.image??'',
             inQty:  element.inQty??-1,
-            unitCost: int.parse(element.unitCost??'0'),
+            unitCost: double.parse(element.unitCost??'0.0'),
         );
       });
-
-
     }
     super.initState();
   }
@@ -69,6 +70,24 @@ class _AddBillViewState extends State<AddBillView> {
       backgroundColor: ColorData.whiteColor,
       appBar: AppBar(
         title: Text((widget.isEdit ?'Update Bill' :'Add Bill')),
+        centerTitle: true,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios_new),
+          onPressed: (){
+            showDialog(context: context,
+                barrierDismissible: false,
+                builder: (context){
+                  return Dialogs.showDefaultDialog(
+                      title: 'Back Bill',
+                      context: context,
+                      subTitle: 'You Sure Back Bill',
+                      fun: (){
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                      });
+                });
+          },
+        ),
       ),
       body: BlocConsumer<AccountsCubit,AccountsState>(
         builder: (context,state){
@@ -84,7 +103,8 @@ class _AddBillViewState extends State<AddBillView> {
                 children: [
 
                   Text('Vendor',style: Styles.textStyle16.copyWith(
-                    fontSize: Unit(context).getWidthSize*0.032,
+                    fontSize: Unit(context).getWidthSize*0.037,
+                    fontWeight: FontWeightStyles.semiBold,
                     color: ColorData.blackColor,
                     //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                   ),),
@@ -137,7 +157,8 @@ class _AddBillViewState extends State<AddBillView> {
 
 
                   Text('Payment Method',style: Styles.textStyle16.copyWith(
-                    fontSize: Unit(context).getWidthSize*0.032,
+                    fontSize: Unit(context).getWidthSize*0.037,
+                    fontWeight: FontWeightStyles.semiBold,
                     color: ColorData.blackColor,
                     //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                   ),),
@@ -206,14 +227,13 @@ class _AddBillViewState extends State<AddBillView> {
                             color: ColorData.primaryColor,
                             size: Unit(context).getWidthSize*0.1,),
                         ),
-
                       ],
                     );
                   }),
 
                   SizedBox(height: SizeData.s20,),
 
-                  Text('Total Price ${cubit.totalPriceProductBill.toStringAsFixed(2)}',style: Styles.textStyle16.copyWith(
+                  Text('Total Amount ${cubit.totalPriceProductBill.toStringAsFixed(2)}',style: Styles.textStyle16.copyWith(
                     fontSize: Unit(context).getWidthSize*0.04,
                     color: ColorData.blackColor,
                     //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
@@ -223,7 +243,7 @@ class _AddBillViewState extends State<AddBillView> {
                   (state is LeadingAddBillState || state is LeadingEditBillState)?
                   Container():MainButtonCustom(text:'Add Products',
                       fct: (){
-                       GoRouter.of(context).push(AppRouter.kSearchProductBillView);
+                       GoRouter.of(context).push(AppRouter.kSearchProductBillView,extra: false);
                       }),
 
                   SizedBox(height: SizeData.s20,),
@@ -237,11 +257,16 @@ class _AddBillViewState extends State<AddBillView> {
                             showErrorToast(context: context,msg: 'Please select Vendor and products');
                           }else{
                             if( widget.isEdit){
-                              cubit.editBill(
-                                paymentMethod: paymentMethod!,
-                                vendorId: int.tryParse(vendorId!)??-1,
-                                idBill: widget.detailsBillModel.id.toString()
-                              );
+                              if((vendorId??'-1') != '-1'){
+                                cubit.editBill(
+                                    paymentMethod: paymentMethod!,
+                                    vendorId: int.tryParse(vendorId!)??-1,
+                                    idBill: widget.detailsBillModel.id.toString()
+                                );
+                              }else{
+                                showErrorToast(context: context,msg: 'Choose Vendor');
+                              }
+
                             }else{
                               cubit.addBill(
                                 paymentMethod: paymentMethod!,
@@ -279,11 +304,6 @@ class _AddBillViewState extends State<AddBillView> {
                       //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                     ),),
                     SizedBox(height: SizeData.s15,),
-                    MainButtonCustom(text: 'Share Pdf Bill',fct: (){
-                     Share.share(state.pdfLink??'');
-                    },),
-                    SizedBox(height: SizeData.s15,),
-
                     MainButtonCustom(text: 'Cancel',fct: (){
                       Navigator.pop(context);
                       Navigator.pop(context);

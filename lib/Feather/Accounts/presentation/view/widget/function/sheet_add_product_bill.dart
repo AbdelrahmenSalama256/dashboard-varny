@@ -11,7 +11,7 @@ import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_st
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-buildAddProductBillSheet({required BuildContext context , required bool isAdd ,required int id , required String nameAr,required String nameEn,required String image,int? inQty, int?unitCost }){
+buildAddProductBillSheet({required BuildContext context , required bool isAdd ,required int id , required String nameAr,required String nameEn,required String image,int? inQty, double?unitCost }){
 
   final TextEditingController unitCostController=TextEditingController();
   final TextEditingController inQtyController=TextEditingController();
@@ -50,7 +50,7 @@ buildAddProductBillSheet({required BuildContext context , required bool isAdd ,r
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Add Product',style: Styles.textStyle16.copyWith(
+                    Text('${isAdd?'Add':'Edit'} Product',style: Styles.textStyle16.copyWith(
                         color: ColorData.blackColor,
                         fontWeight: FontWeightStyles.semiBold,
                         fontSize: Unit(context).getWidthSize*0.045,
@@ -77,7 +77,7 @@ buildAddProductBillSheet({required BuildContext context , required bool isAdd ,r
                 ),
                 SizedBox(height: SizeData.s20,),
 
-                Text('Unit Price',style: Styles.textStyle16.copyWith(
+                Text('Cost Price',style: Styles.textStyle16.copyWith(
                   fontSize: Unit(context).getWidthSize*0.032,
                   color: ColorData.blackColor,
                   //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
@@ -105,7 +105,7 @@ buildAddProductBillSheet({required BuildContext context , required bool isAdd ,r
                                 nameEn: nameEn,
                                 image: image,
                                 inQty: int.parse(inQtyController.text),
-                                unitCost: int.parse(unitCostController.text));
+                                unitCost: double.parse(unitCostController.text));
                           }else{
                             cubit.editItemBillProduct(
                                 id: id,
@@ -113,7 +113,7 @@ buildAddProductBillSheet({required BuildContext context , required bool isAdd ,r
                                 nameEn: nameEn,
                                 image: image,
                                 inQty: int.parse(inQtyController.text),
-                                unitCost: int.parse(unitCostController.text));
+                                unitCost: double.parse(unitCostController.text));
                           }
                         }
                         Navigator.of(context).pop();

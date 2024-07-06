@@ -46,7 +46,7 @@ class CardProductArrivalCustom extends StatelessWidget {
                 children: [
                   Text(productModel.nameEn??'',style: Styles.textStyle16.copyWith(
                       color: ColorData.blackColor.withOpacity(0.7),
-                      fontSize: Unit(context).getWidthSize*0.045,
+                      fontSize: Unit(context).getWidthSize*0.037,
                       fontWeight: FontWeightStyles.semiBold
                     //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                   )),
@@ -54,7 +54,7 @@ class CardProductArrivalCustom extends StatelessWidget {
 
                   Text(productModel.nameAr??'',style: Styles.textStyle16.copyWith(
                       color: ColorData.blackColor.withOpacity(0.7),
-                      fontSize: Unit(context).getWidthSize*0.045,
+                      fontSize: Unit(context).getWidthSize*0.037,
                       fontWeight: FontWeightStyles.semiBold
                     //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
                   )),
@@ -90,15 +90,15 @@ class CardProductArrivalCustom extends StatelessWidget {
           ),
           SizedBox(height: SizeData.s10,),
           Text('Final Price : ${productModel.finalPrice??''}',style: Styles.textStyle16.copyWith(
-              color: ColorData.primaryColor.withOpacity(0.7),
-              fontSize: Unit(context).getWidthSize*0.045,
+              color: ColorData.blackColor,
+              fontSize: Unit(context).getWidthSize*0.037,
               fontWeight: FontWeightStyles.semiBold
             //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
           )),
           SizedBox(height: SizeData.s10,),
-          Text('Offer : ${(((productModel.discount??0)/(productModel.price??0))*100).toStringAsFixed(2)}%',style: Styles.textStyle16.copyWith(
+          Text('Discount : ${productModel.discount??'0'} %',style: Styles.textStyle16.copyWith(
               color: ColorData.primaryColor.withOpacity(0.7),
-              fontSize: Unit(context).getWidthSize*0.045,
+              fontSize: Unit(context).getWidthSize*0.037,
               fontWeight: FontWeightStyles.semiBold
             //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
           )),

@@ -7,8 +7,9 @@ class BillModel{
   int ? code;
   String ? msg;
   List<DetailsBillModel> ? bills;
+  double ? totalSumPrice;
 
-  BillModel({this.msg, this.bills, this.code, this.success});
+  BillModel({this.msg, this.bills, this.code, this.success , this.totalSumPrice});
 
   factory BillModel.json(data){
 
@@ -19,6 +20,7 @@ class BillModel{
         code: data['code'],
         msg: data['msg'],
         success: data['success'],
+        totalSumPrice: double.tryParse(data['total_sum_price'].toString()),
         bills: data['data']!=null ? bills : null ,
 
     );
@@ -30,13 +32,12 @@ class DetailsBillModel{
   int ? id;
   int ? vendorId;
   String ? paymentMethod;
-  String ? createdAt;
-  String ? updatedAt;
   VendorModel ? vendorModel;
   List<ProductModel> ?  products;
+  String ? createdAt;
 
   DetailsBillModel(
-      {this.vendorModel, this.id, this.updatedAt, this.createdAt, this.products, this.paymentMethod, this.vendorId});
+      {this.vendorModel, this.id, this.products, this.paymentMethod, this.vendorId,this.createdAt});
 
   factory DetailsBillModel.jsonData(data){
 
@@ -45,11 +46,10 @@ class DetailsBillModel{
 
     return DetailsBillModel(
       id: data['id'],
-      createdAt: data['created_at'],
-      updatedAt: data['updated_at'],
       paymentMethod: data['payment_method'],
       products: data['products']!=null ? products : null ,
       vendorId: data['vendor_id'],
+      createdAt: data['created_at'],
       vendorModel: data['vendor']!=null ? VendorModel.jsonData(data['vendor']) : null
     );
   }
@@ -58,7 +58,7 @@ class DetailsBillModel{
 class ProductBill{
 int ? id;
 int ? inQty;
-int ? unitCost;
+double ? unitCost;
 String ? nameEn;
 String ? nameAr;
 String ? productImg;
@@ -72,7 +72,7 @@ factory ProductBill.jsonData(data){
     inQty: data['inQty'],
     nameAr: data['name_ar'],
     nameEn: data['name_en'],
-    unitCost: data['unit_cost'],
+    unitCost: double.tryParse(data['unit_cost'].toString()),
     productImg: data['product_img'],
   );
 }
@@ -84,6 +84,5 @@ Map<String,dynamic> toJson(){
   data['unit_cost']=unitCost;
   return data;
 }
-
 
 }

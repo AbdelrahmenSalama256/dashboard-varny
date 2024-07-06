@@ -1,6 +1,8 @@
 
 import 'package:dasboard_varny/Core/api/constant_api.dart';
 import 'package:dasboard_varny/Core/api/http_services.dart';
+import 'package:dasboard_varny/Core/helper/shared_pref_services.dart';
+import 'package:dasboard_varny/Core/unit/constant_data.dart';
 import 'package:dasboard_varny/Feather/User/date/model/policy_model.dart';
 import 'package:dasboard_varny/Feather/User/date/model/social_media_model.dart';
 import 'package:dasboard_varny/Feather/User/date/model/time_model.dart';
@@ -14,7 +16,8 @@ class UserRepository{
     return data;
   }
 
-  static Future logout({required  String token}) async {
+  static Future logout() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/logout',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -35,7 +38,8 @@ class UserRepository{
     return policyList;
   }
 
-  static Future addTermConditions({required  String token,required Map<String , dynamic> body}) async {
+  static Future addTermConditions({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/term-conditions',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -44,7 +48,8 @@ class UserRepository{
     return data;
   }
 
-  static Future deleteTermConditions({required  String token, required String id}) async {
+  static Future deleteTermConditions({required String id}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/term-conditions/$id',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {
@@ -53,7 +58,8 @@ class UserRepository{
     return data;
   }
 
-  static Future editTermConditions({required  String token, required String id ,required Map<String , dynamic> body }) async {
+  static Future editTermConditions({required String id ,required Map<String , dynamic> body }) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/term-conditions/$id',);
     Map<String, dynamic> data = await ApiService.put(uri: uri,
         headers: {
@@ -73,7 +79,8 @@ class UserRepository{
     return policyList;
   }
 
-  static Future addAboutWebsite({required  String token,required Map<String , dynamic> body}) async {
+  static Future addAboutWebsite({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/about-website',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -82,7 +89,8 @@ class UserRepository{
     return data;
   }
 
-  static Future editAboutWebsite({required  String token, required String id ,required Map<String , dynamic> body }) async {
+  static Future editAboutWebsite({required String id ,required Map<String , dynamic> body }) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/about-website/$id',);
     Map<String, dynamic> data = await ApiService.put(uri: uri,
         headers: {
@@ -91,7 +99,8 @@ class UserRepository{
     return data;
   }
 
-  static Future deleteAboutWebsite({required  String token, required String id}) async {
+  static Future deleteAboutWebsite({required String id}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/about-website/$id',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {
@@ -111,7 +120,8 @@ class UserRepository{
     return socialList;
   }
 
-  static Future addSocialMedia({required  String token,required Map<String , dynamic> body}) async {
+  static Future addSocialMedia({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/social-media',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -120,7 +130,8 @@ class UserRepository{
     return data;
   }
 
-  static Future editSocialMedia({required  String token, required String id ,required Map<String , dynamic> body }) async {
+  static Future editSocialMedia({required String id ,required Map<String , dynamic> body }) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/social-media/$id',);
     Map<String, dynamic> data = await ApiService.put(uri: uri,
         headers: {
@@ -129,7 +140,8 @@ class UserRepository{
     return data;
   }
 
-  static Future deleteSocialMedia({required  String token, required String id}) async {
+  static Future deleteSocialMedia({required String id}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}settings/social-media/$id',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {
@@ -148,7 +160,8 @@ class UserRepository{
     return timesList;
   }
 
-  static Future addTimes({required  String token,required Map<String , dynamic> body}) async {
+  static Future addTimes({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/time/control-orders',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -158,7 +171,8 @@ class UserRepository{
     return data;
   }
 
-  static Future editTimes({required  String token, required String id ,required Map<String , dynamic> body }) async {
+  static Future editTimes({required String id ,required Map<String , dynamic> body }) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/time/control-orders/$id',);
     Map<String, dynamic> data = await ApiService.put(uri: uri,
         headers: {
@@ -167,7 +181,8 @@ class UserRepository{
     return data;
   }
 
-  static Future deleteTimes({required  String token, required String id}) async {
+  static Future deleteTimes({required String id}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/work-order-times/$id',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {

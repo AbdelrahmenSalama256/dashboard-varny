@@ -1,6 +1,8 @@
 
 import 'package:dasboard_varny/Core/api/constant_api.dart';
 import 'package:dasboard_varny/Core/api/http_services.dart';
+import 'package:dasboard_varny/Core/helper/shared_pref_services.dart';
+import 'package:dasboard_varny/Core/unit/constant_data.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/bill_model.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/cash_model.dart';
 import 'package:dasboard_varny/Feather/Accounts/data/model/customers_model.dart';
@@ -11,7 +13,8 @@ import 'package:dasboard_varny/Feather/basic/data/model/product_model.dart';
 
 class AccountsRepository{
 
-  static Future<List<VendorModel>> getVendors({required String token}) async {
+  static Future<List<VendorModel>> getVendors() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/vendors',);
     Map<String, dynamic> data = await ApiService.get(uri: uri,
         headers: {
@@ -24,7 +27,8 @@ class AccountsRepository{
     return vendorsList;
   }
 
-  static Future<List<VendorModel>> getSearchVendors({required String token , required Map<String , dynamic> body}) async {
+  static Future<List<VendorModel>> getSearchVendors({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/vendors/search',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -37,7 +41,8 @@ class AccountsRepository{
     return vendorsList;
   }
 
-  static Future addVendors({required String token , required Map<String , dynamic> body}) async {
+  static Future addVendors({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/vendors',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -46,7 +51,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future editVendors({required String idVendor ,required String token,required Map<String , dynamic > body}) async {
+  static Future editVendors({required String idVendor ,required Map<String , dynamic > body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/vendors/$idVendor',);
     Map<String, dynamic> data = await ApiService.patch(uri: uri,
         headers: {
@@ -55,7 +61,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future deleteVendors({required String idVendor ,required String token}) async {
+  static Future deleteVendors({required String idVendor ,}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/vendors/$idVendor',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {
@@ -66,7 +73,8 @@ class AccountsRepository{
 
   //---------------------REPORT----------------------------------
 
-  static Future<MainInventoryModel> getInventoryReports({required String token ,}) async {
+  static Future<MainInventoryModel> getInventoryReports() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/inventory',);
     Map<String, dynamic> data = await ApiService.get(uri: uri,
         headers: {
@@ -76,7 +84,8 @@ class AccountsRepository{
     return mainInventoryModel;
   }
 
-  static Future<MainInventoryModel> getSearchInventoryReports({required String token ,required Map<String , dynamic > body}) async {
+  static Future<MainInventoryModel> getSearchInventoryReports({required Map<String , dynamic > body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/search_inventory',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
       headers: {
@@ -86,7 +95,8 @@ class AccountsRepository{
     return mainInventoryModel;
   }
 
-  static Future getPdfInventory({required String token,}) async {
+  static Future getPdfInventory() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/inventory/generate-pdf',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
       headers: {
@@ -95,7 +105,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future<List<InventoryModel>> getStockReports({required String token ,}) async {
+  static Future<List<InventoryModel>> getStockReports() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/stock',);
     dynamic data = await ApiService.get(uri: uri,
       headers: {
@@ -108,7 +119,8 @@ class AccountsRepository{
     return inventoryList;
   }
 
-  static Future<List<CustomersModel>> getCustomerReports({required String token ,}) async {
+  static Future<List<CustomersModel>> getCustomerReports() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/customers',);
     dynamic data = await ApiService.get(uri: uri,
       headers: {
@@ -121,7 +133,8 @@ class AccountsRepository{
     return customerList;
   }
 
-  static Future<List<InventoryModel>> getSalesReports({required String token ,required Map<String, dynamic> queryParams}) async {
+  static Future<List<InventoryModel>> getSalesReports({required Map<String, dynamic> queryParams}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/sales',);
     dynamic data = await ApiService.get(uri: uri,
       headers: {
@@ -130,13 +143,14 @@ class AccountsRepository{
     queryParams: queryParams);
     print(queryParams);
     List<InventoryModel> salesList=[];
-    for(int i=0; i < data['productItem'].length; i++){
-      salesList.add(InventoryModel.jsonData(data['productItem'][i]));
+    for(int i=0; i < data['salesData'].length; i++){
+      salesList.add(InventoryModel.jsonData(data['salesData'][i]));
     }
     return salesList;
   }
 
-  static Future getPdfSales({required String token,required Map<String, dynamic> body}) async {
+  static Future getPdfSales({required Map<String, dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/sales/generate-pdf',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
       headers: {
@@ -145,7 +159,31 @@ class AccountsRepository{
     return data;
   }
 
-  static Future<List<InventoryModel>> getSearchSalesReports({required String token ,required Map<String , dynamic > body}) async {
+  static Future<BillModel> getPurchasesReports({required Map<String, dynamic> queryParams}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
+    final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/get_bills',);
+    dynamic data = await ApiService.get(uri: uri,
+        headers: {
+          'Authorization':'Bearer $token',
+        },
+        queryParams: queryParams);
+    print(queryParams);
+    BillModel billModel = BillModel.json(data);
+    return billModel;
+  }
+
+  static Future getPdfPurchases({required Map<String, dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
+    final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admins/bills/printPurchases',);
+    Map<String, dynamic> data = await ApiService.post(uri: uri,
+        headers: {
+          'Authorization':'Bearer $token',
+        },body: body);
+    return data;
+  }
+
+  static Future<List<InventoryModel>> getSearchSalesReports({required Map<String , dynamic > body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/search_sales',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -159,7 +197,8 @@ class AccountsRepository{
     return salesList;
   }
 
-  static Future<CashModel> getCashReports({required String token ,required Map<String, dynamic> queryParams}) async {
+  static Future<CashModel> getCashReports({required Map<String, dynamic> queryParams}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}reports/cashmovment',);
     dynamic data = await ApiService.get(uri: uri,
         headers: {
@@ -172,7 +211,8 @@ class AccountsRepository{
 
 //---------------------BILLS----------------------------------
 
-  static Future<List<DetailsBillModel>> getBills({required String token ,}) async {
+  static Future<List<DetailsBillModel>> getBills() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/get_bills',);
     dynamic data = await ApiService.get(uri: uri,
       headers: {
@@ -185,7 +225,19 @@ class AccountsRepository{
     return billList;
   }
 
-  static Future addBill({required String token , required Map<String , dynamic> body}) async {
+  static Future deleteBill({required String idBill }) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
+    final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admins/bills/destroy/$idBill',);
+    Map<String, dynamic> data = await ApiService.delete(uri: uri,
+        headers: {
+          'Authorization':'Bearer $token',
+        });
+    print(data);
+    return data;
+  }
+
+  static Future addBill({ required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/bills',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -195,7 +247,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future editBill({required String token , required Map<String , dynamic> body,required String id}) async {
+  static Future editBill({required Map<String , dynamic> body,required String id}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/bills/$id',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -205,7 +258,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future<List<ProductModel>> getProductsBill({required String token , required Map<String , dynamic> body}) async {
+  static Future<List<ProductModel>> getProductsBill({required Map<String , dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}product/searchdashboard',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -220,7 +274,8 @@ class AccountsRepository{
 
 //--------------------ORDER---------------------------
 
-  static Future<List<OrderModel>> getOrders({required String token ,}) async {
+  static Future<List<OrderModel>> getOrders() async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin_get_orders',);
     Map<String, dynamic> data = await ApiService.get(uri: uri,
         headers: {
@@ -233,7 +288,8 @@ class AccountsRepository{
     return orderList;
   }
 
-  static Future getPdfOrder({required String token ,required String idOrder}) async {
+  static Future getPdfOrder({required String idOrder}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}admin/orders/generate-pdf/$idOrder',);
     Map<String, dynamic> data = await ApiService.get(uri: uri,
         headers: {
@@ -242,7 +298,8 @@ class AccountsRepository{
     return data;
   }
 
-  static Future changeStatusOrder({required String token ,required String idOrder,required Map<String,dynamic> body}) async {
+  static Future changeStatusOrder({required String idOrder,required Map<String,dynamic> body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}update_status_order/$idOrder',);
     Map<String, dynamic> data = await ApiService.post(uri: uri,
         headers: {
@@ -251,12 +308,23 @@ class AccountsRepository{
     return data;
   }
 
-  static Future deleteOrders({required String token ,required String idOrder}) async {
+  static Future deleteOrders({required String idOrder}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
     final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}Admin/$idOrder/deleteorder',);
     Map<String, dynamic> data = await ApiService.delete(uri: uri,
         headers: {
           'Authorization':'Bearer $token',
         });
+    return data;
+  }
+
+  static Future editOrders({required String idOrder,required dynamic body}) async {
+    String token = SharedPreferencesServices.getDate(key: ConstantData.kToken)??'';
+    final  uri = Uri.https(ConstantApi.nameDomain,'${ConstantApi.endPoint}Admin/$idOrder/updateOrder',);
+    Map<String, dynamic> data = await ApiService.post(uri: uri,
+        headers: {
+          'Authorization':'Bearer $token',
+        },body: body);
     return data;
   }
 

@@ -26,13 +26,16 @@ class OrderModel{
   String ? customerAddressAdd;
   String ? paymentStatus;
   String ? status;
-  String ? updatedAt;
+  String ? note;
+  String ? longitude;
+  String ? latitude;
   String ? createdAt;
   List<ProductOrderModel> ? productList;
 
   OrderModel(
-      {this.updatedAt,
+      {this.latitude,
       this.createdAt,
+      this.longitude,
       this.status,
       this.customerEmail,
       this.customerName,
@@ -41,6 +44,7 @@ class OrderModel{
       this.productList,
       this.customerAddress,
       this.customerAddressAdd,
+      this.note,
       this.orderGroupId});
 
   factory OrderModel.jsonData(data){
@@ -49,12 +53,14 @@ class OrderModel{
     List<ProductOrderModel> products = productsList.map((tagJson) => ProductOrderModel.jsonData(tagJson)).toList();
 
     return OrderModel(
-      updatedAt: data['updated_at'],
+      longitude: data['longitude'],
+      latitude: data['latitude'],
       createdAt: data['created_at'],
       customerEmail: data['customer_email'],
       customerName: data['customer_name'],
       customerPhone: data['customer_phone'],
       status: data['status'],
+      note: data['note'],
       customerAddress: data['customer_address'],
       customerAddressAdd: data['customer_address_add'],
       orderGroupId: data['order_group_id'],
@@ -73,9 +79,11 @@ class ProductOrderModel{
  String ? productName;
  int ? quantity;
  String ? totalPrice;
+ int ? orderId;
+ String ? unitCostPro;
 
  ProductOrderModel(
-     {this.quantity, this.totalPrice, this.productId, this.productName});
+     {this.quantity, this.totalPrice, this.productId, this.productName,this.orderId,this.unitCostPro});
 
  factory ProductOrderModel.jsonData(data){
    return ProductOrderModel(
@@ -83,6 +91,8 @@ class ProductOrderModel{
      quantity: data['quantity'],
      productId: data['product_id'],
      productName: data['product_name'],
+     unitCostPro: data['unit_cost_pro'],
+     orderId: data['order_id'],
    );
  }
 

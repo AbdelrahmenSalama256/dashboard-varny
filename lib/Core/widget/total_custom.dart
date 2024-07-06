@@ -18,15 +18,15 @@ class TotalCustom extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text('Total : ',style: Styles.textStyle70.copyWith(
-              color: ColorData.blackColor,
+              color: ColorData.primaryColor,
               fontWeight: FontWeightStyles.bold,
-              fontSize: Unit(context).getWidthSize*0.06
+              fontSize: Unit(context).getWidthSize*0.05
           )),
 
           Text('$total',style: Styles.textStyle70.copyWith(
-              color: ColorData.blackColor,
+              color: ColorData.primaryColor,
               fontWeight: FontWeightStyles.semiBold,
-              fontSize: Unit(context).getWidthSize*0.06
+              fontSize: Unit(context).getWidthSize*0.05
           )),
         ],
       ),

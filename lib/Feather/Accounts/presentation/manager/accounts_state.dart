@@ -45,11 +45,23 @@ class LeadingGetCashReportsState extends AccountsState{}
 class SuccessGetCashReportsState extends AccountsState{}
 class ErrorGetCashReportsState extends AccountsState{}
 
+class LeadingGetPurchasesReportsState extends AccountsState{}
+class SuccessGetPurchasesReportsState extends AccountsState{}
+class ErrorGetPurchasesReportsState extends AccountsState{}
+
+class LeadingGetPdfPurchasesState extends AccountsState{}
+class SuccessGetPdfPurchasesState extends AccountsState{}
+class ErrorGetPdfPurchasesState extends AccountsState{}
+
 //--------------------BILL---------------------------
 
 class LeadingGetBillsState extends AccountsState{}
 class SuccessGetBillsState extends AccountsState{}
 class ErrorGetBillsState extends AccountsState{}
+
+class LeadingDeleteBillsState extends AccountsState{}
+class SuccessDeleteBillsState extends AccountsState{}
+class ErrorDeleteBillsState extends AccountsState{}
 
 class LeadingAddBillState extends AccountsState{}
 class SuccessAddBillState extends AccountsState{
@@ -83,10 +95,15 @@ class ErrorChangeStatusOrderState extends AccountsState{}
 
 class LeadingEditOrdersState extends AccountsState{}
 class SuccessEditOrdersState extends AccountsState{}
+class FiledEditOrdersState extends AccountsState{
+  String ? msg;
+  FiledEditOrdersState({this.msg});
+}
 class ErrorEditOrdersState extends AccountsState{}
 
 class LeadingDeleteOrdersState extends AccountsState{}
 class SuccessDeleteOrdersState extends AccountsState{}
 class ErrorDeleteOrdersState extends AccountsState{}
+
 
 

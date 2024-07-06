@@ -89,7 +89,7 @@ class _AddProductViewState extends State<AddProductView> {
       inQtyController.text= (widget.productModel.inQty??0).toString();
       discountStartController.text= widget.productModel.discountStart??'';
       discountEndController.text= widget.productModel.discountEnd??'';
-      discountController.text= (widget.productModel.discount??'').toString();
+      discountController.text= (widget.productModel.discount??0)!=0 ?widget.productModel.discount.toString() :'';
       descriptionEnController.text= widget.productModel.descriptionEn??' ';
       descriptionArController.text= widget.productModel.descriptionAr??' ';
       barCodeController.text= widget.productModel.barCode??'';

@@ -21,6 +21,7 @@ class _GetProductByCategoryViewState extends State<GetProductByCategoryView> {
 
   @override
   void initState() {
+    BlocProvider.of<BasicCubit>(context).deleteProductCategory();
     BlocProvider.of<BasicCubit>(context).getCategory();
     super.initState();
   }

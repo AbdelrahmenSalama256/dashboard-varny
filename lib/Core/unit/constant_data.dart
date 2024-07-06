@@ -7,8 +7,8 @@ class ConstantData{
   static String kDefaultLung='en';
   static String kToken='kToken';
   static String kLogin='kLogin';
-  static String baseImage='https://alsouqalyoum.com/varny-cli.alsouqalyoum.com/storage/app/public/';
-  static String pathReportPdf='https://alsouqalyoum.com/varny-cli.alsouqalyoum.com/storage/app/';
+  static String baseImage='https://varny.net/storage/app/public/';
+  static String pathReportPdf='https://varny.net/storage/app/public/';
 
   static List<String> listFlitter=['today','yesterday','last_week','last_month','custom'];
 

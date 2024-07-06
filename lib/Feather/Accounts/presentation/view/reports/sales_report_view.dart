@@ -1,21 +1,21 @@
 
-import 'package:dasboard_varny/Core/helper/launch_services.dart';
 import 'package:dasboard_varny/Core/helper/loading_app_custom.dart';
+import 'package:dasboard_varny/Core/unit/app_router.dart';
 import 'package:dasboard_varny/Core/unit/color_data.dart';
-import 'package:dasboard_varny/Core/unit/constant_data.dart';
+import 'package:dasboard_varny/Core/unit/font_weiget_data.dart';
 import 'package:dasboard_varny/Core/unit/size_data.dart';
 import 'package:dasboard_varny/Core/unit/styles.dart';
 import 'package:dasboard_varny/Core/unit/unit.dart';
-import 'package:dasboard_varny/Core/widget/drop_down_custom.dart';
 import 'package:dasboard_varny/Core/widget/main_button_custom.dart';
 import 'package:dasboard_varny/Core/widget/total_custom.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_cubit.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_state.dart';
-import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/inventory_report_custom.dart';
+import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/flitter_report_custom.dart';
+import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/total_amount_sum_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconly/iconly.dart';
-import 'package:share/share.dart';
 
 class SalesReportView extends StatefulWidget {
   const SalesReportView({Key? key}) : super(key: key);
@@ -48,29 +48,12 @@ class _SalesReportViewState extends State<SalesReportView> {
               appBar: AppBar(
                 title:const Text('Sales Reports'),
                 actions: [
+                  (cubit.isShowSearchSales || state is LeadingGetPdfSalesState || cubit.pdfPath==null)?Container():
                   InkWell(
                       onTap: (){
-                        cubit.changeShowFilters();
+                        GoRouter.of(context).push(AppRouter.kPdfView);
                       },
-                      child: const Icon(IconlyLight.filter)),
-                  (cubit.isShowSearchSales)?Container():
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(width: SizeData.s15,),
-                      InkWell(
-                          onTap: ()async{
-                            await launchLink(link: '${ConstantData.pathReportPdf}${cubit.pdfPathSales}');
-                          },
-                          child: const Icon(IconlyLight.show)),
-                      SizedBox(width: SizeData.s15,),
-                      InkWell(
-                          onTap: (){
-                            Share.share('${ConstantData.pathReportPdf}${cubit.pdfPathSales}');
-                          },
-                          child: const Icon(Icons.share)),
-                    ],
-                  ),
+                      child: const Icon(Icons.picture_as_pdf_outlined)),
                   SizedBox(width: SizeData.s20,),
                 ],
               ),
@@ -89,150 +72,9 @@ class _SalesReportViewState extends State<SalesReportView> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          DropdownCustom(
-                            color: ColorData.whiteColor,
-                              value: cubit.filter,
-                              items: [
-                                ...ConstantData.listFlitter.map((e){
-                                  return DropdownMenuItem(
-                                      value: e,
-                                      child: Text(e,)
-                                  );}),
-                              ],
-                              onChanged: (val){
-                                cubit.changeFilter(newFilter: val.toString());
-                              }
-
-                          ),
-                          (cubit.isShowFilters)?
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: SizeData.s10,),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: (){
-                                        showDatePicker(context: context,
-                                            initialDate: DateTime.now(),
-                                            firstDate: DateTime(2010),
-                                            builder: (context,child){
-                                              return Theme(
-                                                data: Theme.of(context).copyWith(
-                                                  colorScheme: ColorScheme.light(
-                                                    primary: ColorData.primaryColor, // header background color
-                                                    onPrimary:ColorData.whiteColor, // header text color
-                                                    onSurface: ColorData.primaryColor, // body text color
-                                                  ),
-                                                  textButtonTheme: TextButtonThemeData(
-                                                    style: TextButton.styleFrom(
-                                                      foregroundColor: ColorData.primaryColor, // button text color
-                                                    ),
-                                                  ),
-                                                ),
-                                                child: child!,
-                                              );
-                                            },
-                                            lastDate: DateTime(2030))
-                                            .then((value){
-                                          if(value!=null){
-                                           cubit.changeStartDateFilter(date: value);
-                                          }
-                                        });
-
-                                      },
-                                      child: Container(
-                                      padding: EdgeInsets.all(SizeData.s15),
-                                      decoration: BoxDecoration(
-                                        color: ColorData.whiteColor,
-                                        borderRadius: BorderRadius.circular(SizeData.s12),
-                                      ),
-                                      child: Text(cubit.startDateFilter??'Start Date',
-                                      style: Styles.textStyle16.copyWith(
-                                        color: ColorData.blackColor,
-                                        fontSize: Unit(context).getWidthSize*0.035
-                                      )),
-                                  ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10,),
-                                  InkWell(
-                                      onTap: (){
-                                        cubit.clearStartDateFilter();
-                                      },
-                                      child: Icon(Icons.clear,color: ColorData.whiteColor,size: Unit(context).getWidthSize*0.08,))
-
-                                ],
-                              ),
-                              SizedBox(height: SizeData.s10,),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: (){
-                                        showDatePicker(context: context,
-                                            initialDate: DateTime.now(),
-                                            firstDate: DateTime(2010),
-                                            builder: (context,child){
-                                              return Theme(
-                                                data: Theme.of(context).copyWith(
-                                                  colorScheme: ColorScheme.light(
-                                                    primary: ColorData.primaryColor, // header background color
-                                                    onPrimary:ColorData.whiteColor, // header text color
-                                                    onSurface: ColorData.primaryColor, // body text color
-                                                  ),
-                                                  textButtonTheme: TextButtonThemeData(
-                                                    style: TextButton.styleFrom(
-                                                      foregroundColor: ColorData.primaryColor, // button text color
-                                                    ),
-                                                  ),
-                                                ),
-                                                child: child!,
-                                              );
-                                            },
-                                            lastDate: DateTime(2030))
-                                            .then((value){
-                                          if(value!=null){
-                                            cubit.changeEndDateFilter(date: value);
-                                          }
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.all(SizeData.s15),
-                                        decoration: BoxDecoration(
-                                          color: ColorData.whiteColor,
-                                          borderRadius: BorderRadius.circular(SizeData.s12),
-                                        ),
-                                        child: Text(cubit.endDateFilter??'End Date',
-                                            style: Styles.textStyle16.copyWith(
-                                                color: ColorData.blackColor,
-                                                fontSize: Unit(context).getWidthSize*0.035
-                                            )),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10,),
-                                  InkWell(
-                                      onTap: (){
-                                        cubit.clearEndDateFilter();
-                                      },
-                                      child: Icon(Icons.clear,color: ColorData.whiteColor,size: Unit(context).getWidthSize*0.08,))
-
-                                ],
-                              ),
-                            ],
-                          ):Container(),
-
+                         FilterReportCustom(),
                           (cubit.isShowSearchSales)?Column(
                             children: [
-                              SizedBox(height: SizeData.s10,),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -294,15 +136,15 @@ class _SalesReportViewState extends State<SalesReportView> {
                                   const SizedBox(width: 10,),
                                 ],
                               ),
+                              SizedBox(height: SizeData.s10,),
                             ],
                           ):Container(),
-                          SizedBox(height: SizeData.s10,),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Expanded(
-                                child: MainButtonCustom(text: 'Get Date Filter',color: ColorData.whiteColor,
+                                child: MainButtonCustom(text: 'Search',color: ColorData.whiteColor,
                                   fct: (){
                                   if(cubit.isShowSearchSales){
                                     if(searchController.text.isNotEmpty && searchController.text !=oldTextSearch){
@@ -329,6 +171,8 @@ class _SalesReportViewState extends State<SalesReportView> {
                     ),
                     SizedBox(height: SizeData.s10,),
                     TotalCustom(total: cubit.salesList.length),
+                    SizedBox(height: SizeData.s10,),
+                    TotalAmountSumCustom(sumTotal: cubit.totalSumSalesReport),
 
                     SizedBox(height: SizeData.s10,),
                     (state is LeadingGetSalesReportsState)?
@@ -346,7 +190,40 @@ class _SalesReportViewState extends State<SalesReportView> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                InventoryReportCustom(inventoryModel: cubit.salesList[index],index: index+1),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SizedBox(height: SizeData.s10,),
+                                      Text('${index + 1} - Products : ${cubit.salesList[index].nameEn??''}',style: Styles.textStyle16.copyWith(
+                                          color: ColorData.blackColor.withOpacity(0.7),
+                                          fontSize: Unit(context).getWidthSize*0.045,
+                                          fontWeight: FontWeightStyles.semiBold
+                                        //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                      )),
+                                      SizedBox(height: SizeData.s10,),
+
+                                      Text('Qty : ${cubit.salesList[index].totalQuantity??''}',style: Styles.textStyle16.copyWith(
+                                          color: ColorData.blackColor.withOpacity(0.7),
+                                          fontSize: Unit(context).getWidthSize*0.045,
+                                          fontWeight: FontWeightStyles.semiBold
+                                        //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                      )),
+                                      SizedBox(height: SizeData.s10,),
+
+                                      Text('Amount : ${cubit.salesList[index].totalPrice??''}',style: Styles.textStyle16.copyWith(
+                                          color: ColorData.primaryColor,
+                                          fontSize: Unit(context).getWidthSize*0.045,
+                                          fontWeight: FontWeightStyles.semiBold
+                                        //fontFamily: context.locale==const Locale('ar')?Styles.fontFamily2:Styles.fontFamily
+                                      )),
+                                      SizedBox(height: SizeData.s10,),
+                                    ],
+                                  ),
+                                ),
                                 Divider(color: ColorData.blackColor,indent: 2),
                               ],
                             ),

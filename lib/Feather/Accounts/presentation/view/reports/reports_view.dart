@@ -45,7 +45,7 @@ class ReportsView extends StatelessWidget {
                     fct: (){
                       GoRouter.of(context).push(AppRouter.kInventoryReportView,);
                     },
-                    icons: Icons.report_gmailerrorred,
+                    icons: Icons.home_filled,
                     color: ColorData.blueColor,
                   ),
                   CardHomeCustom(
@@ -53,7 +53,15 @@ class ReportsView extends StatelessWidget {
                     fct: (){
                       GoRouter.of(context).push(AppRouter.kStockReportView,);
                     },
-                    icons: Icons.report_gmailerrorred,
+                    icons: Icons.pages_outlined,
+                    color: ColorData.primaryColor,
+                  ),
+                  CardHomeCustom(
+                    title: 'Purchases',
+                    fct: (){
+                      GoRouter.of(context).push(AppRouter.kPurchasesReportView,);
+                    },
+                    icons: Icons.list_alt,
                     color: ColorData.blueColor,
                   ),
                   CardHomeCustom(
@@ -61,24 +69,24 @@ class ReportsView extends StatelessWidget {
                     fct: (){
                       GoRouter.of(context).push(AppRouter.kSalesReportView,);
                     },
-                    icons: Icons.report_gmailerrorred,
-                    color: ColorData.blueColor,
+                    icons: Icons.library_books,
+                    color: ColorData.greenColor,
                   ),
                   CardHomeCustom(
                     title: 'Customers',
                     fct: (){
                       GoRouter.of(context).push(AppRouter.kCustomerReportView,);
                     },
-                    icons: Icons.report_gmailerrorred,
+                    icons: Icons.person,
                     color: ColorData.blueColor,
                   ),
                   CardHomeCustom(
-                    title: 'Cash on movment',
+                    title: 'Cash',
                     fct: (){
                       GoRouter.of(context).push(AppRouter.kCashReportView,);
                     },
-                    icons: Icons.report_gmailerrorred,
-                    color: ColorData.blueColor,
+                    icons: Icons.monetization_on_outlined,
+                    color: ColorData.primaryColor,
                     isShowDriver: true,
                   ),
                 ],
