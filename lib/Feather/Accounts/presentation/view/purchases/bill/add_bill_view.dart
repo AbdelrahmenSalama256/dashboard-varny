@@ -15,7 +15,6 @@ import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_cu
 import 'package:dasboard_varny/Feather/Accounts/presentation/manager/accounts_state.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/card_product_bill_custom.dart';
 import 'package:dasboard_varny/Feather/Accounts/presentation/view/widget/function/sheet_add_product_bill.dart';
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -47,7 +46,7 @@ class _AddBillViewState extends State<AddBillView> {
     BlocProvider.of<AccountsCubit>(context).getVendors();
     if(widget.isEdit){
       paymentMethod = widget.detailsBillModel.paymentMethod??'';
-      vendorId = (widget.detailsBillModel.vendorId??-1).toString();
+     // vendorId = (widget.detailsBillModel.vendorId??-1).toString();
 
       widget.detailsBillModel.products?.forEach((element) {
         print(element.productImg??'');
@@ -112,45 +111,21 @@ class _AddBillViewState extends State<AddBillView> {
 
                   (state is LeadingGetVendorState)?
                   LoadingAppCustom():
-                  DropdownSearch<String>(
-                    mode: Mode.MENU,
-                    hint: 'Choose Vendor',
-                    showSearchBox: true,
-                    showSelectedItem: true,
-                    dropdownSearchDecoration: InputDecoration(
-                      filled: true,
-                      fillColor: ColorData.whiteColor,
-                      contentPadding: const EdgeInsets.all(5),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide:BorderSide(color:ColorData.purpleColor),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide:BorderSide(color:ColorData.purpleColor),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide:const BorderSide(color:Colors.red),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide(color:ColorData.primaryColor),
-                      ),
-                    ),
-                    popupShape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        side:  BorderSide(
-                            color:ColorData.purpleColor
-                        )
-                    ),
-                    items:  [
-                      ...cubit.vendorList.map((e) => e.name??'')
-                    ],
-                    onChanged: (value){
-                      vendorId = (cubit.vendorList.firstWhere((element) => element.name == value).id??-1).toString();
-                      print(vendorId);
-                    },
+                  DropdownCustom(
+                      color: ColorData.whiteColor,
+                      value: vendorId,
+                      items: [
+                        ...cubit.vendorList.map((e){
+                          return DropdownMenuItem(
+                              value: e.id.toString(),
+                              child: Text(e.name??'',)
+                          );}),
+                      ],
+                      onChanged: (val){
+                        vendorId = val.toString();
+                        print(vendorId);
+                      }
+
                   ),
 
                   SizedBox(height: SizeData.s20,),

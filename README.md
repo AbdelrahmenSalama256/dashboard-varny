@@ -1,16 +1,31 @@
-# dasboard_varny
+# Varny Dashboard - Flutter Dashboard App
 
-A new Flutter project.
+A Flutter dashboard application for Varny, featuring data management, barcode scanning, PDF viewing, and comprehensive admin functionality with a bilingual interface.
 
-## Getting Started
+## Technologies Used
+- Flutter / Dart
+- BLoC state management
+- GoRouter navigation
+- HTTP networking
+- Shared Preferences
+- Flutter SVG
+- Barcode Scanner
+- PDF Viewer
+- Image Picker
+- Phone Direct Caller
+- Cached Network Images
 
-This project is a starting point for a Flutter application.
+## Features
+- Dashboard with data overview
+- Barcode scanning
+- PDF document viewing
+- Direct phone calling
+- Image picking and upload
+- Share functionality
+- URL launching
+- Bilingual Arabic/English support (IBM Plex Sans Arabic + Poppins fonts)
+- Toast notifications
+- Loading indicators
+- Responsive design
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Originally developed for Mina-Mamdouh0. Maintained here with attribution.
